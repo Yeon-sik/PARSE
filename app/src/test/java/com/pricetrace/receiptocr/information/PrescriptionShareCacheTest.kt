@@ -43,6 +43,23 @@ class PrescriptionShareCacheTest {
         }
     }
 
+    @Test fun cleanupAfterSuccessfulShareKeepsOriginalDigest() = runBlocking {
+        val original = temp.newFile().apply { writeText("""{"fixture":"private"}""") }
+        fun digest(file: File) = java.security.MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+        val before = digest(original)
+        val start = System.currentTimeMillis()
+        val cache = PrescriptionShareCache(temp.root) { start }
+        lateinit var copy: File
+        cache.dispatch(false, { it.write(original.readBytes()) }) { copy = it }
+        assertArrayEquals(before, digest(copy))
+        val restart = PrescriptionShareCache(temp.root) { start + PrescriptionShareCache.LIFETIME_MS }
+        restart.resumeCleanup()
+        kotlinx.coroutines.withTimeout(5_000L) {
+            while (copy.exists()) kotlinx.coroutines.delay(25L)
+        }
+        assertArrayEquals(before, digest(original))
+    }
+
     @Test fun twoSharesDoNotOverwriteAndRestartDoesNotExtendTheLease() = runBlocking {
         var now = System.currentTimeMillis()
         val cache = PrescriptionShareCache(temp.root) { now }
