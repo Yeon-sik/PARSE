@@ -1,6 +1,6 @@
 # OCR-App | Project Detail
 
-2026-10-30 (Asia/Seoul) 갱신. Primary source boundary는 [main@dc66647](https://github.com/Yeon-sik/OCR-App/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b)이다. source 설명과 실제 검증 결과를 구분한다. [빠른 소개](./Project_Intro.md)를 참고한다.
+2026-10-30 (Asia/Seoul) 갱신. Primary source boundary는 [main@dc66647](https://github.com/Yeon-sik/PARSE/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b)이다. source 설명과 실제 검증 결과를 구분한다. [빠른 소개](./Project_Intro.md)를 참고한다.
 
 ## 1. 문서 목적과 범위
 
@@ -58,7 +58,7 @@ PriceTrace/Fitness/CashOS 일부 실패와 응답 유실에서도 accepted state
 | 검사 | 결과 | 근거·환경과 한계 |
 | --- | --- | --- |
 | 최신 main source 감사 | 저장소 검증 | `main@dc66647`까지 core/Android/Desktop, V5 contracts, reviewer draft/recovery, publication source와 unit/instrumented tests를 확인했다. |
-| 이전 JVM CI | 통과 기록 | [JVM CI](https://github.com/Yeon-sik/OCR-App/actions/runs/37196081812). 최신 HEAD 전체를 재실행한 증거로 사용하지 않는다. |
+| 이전 JVM CI | 통과 기록 | [JVM CI](https://github.com/Yeon-sik/PARSE/actions/runs/37196081812). 최신 HEAD 전체를 재실행한 증거로 사용하지 않는다. |
 | 저장소 validation 문서 | 근거 존재 | 2026-10-11~23 options/component/Windows reviewer validation 문서가 있다. 각 문서가 기록한 revision·환경 범위만 인정한다. |
 | 실환경·정확도 | 미검증 | 최신 HEAD의 실문서 OCR, ML Kit 기기, Gemini, 운영 RLS, PriceTrace/Fitness/CashOS와 Android share target은 별도 검증 대상이다. |
 
@@ -79,7 +79,7 @@ PriceTrace/Fitness/CashOS 일부 실패와 응답 유실에서도 accepted state
 
 ## 8. 근거와 관련 문서
 
-- [기준 source revision](https://github.com/Yeon-sik/OCR-App/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b)
+- [기준 source revision](https://github.com/Yeon-sik/PARSE/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b)
 - [Project Intro](./Project_Intro.md)
 - [V5 restaurant purchase](YEONSIK_OCR_V5_RESTAURANT_PURCHASE.md)
 - [Blog publishing](BLOG_PUBLISHING_V1.md)
