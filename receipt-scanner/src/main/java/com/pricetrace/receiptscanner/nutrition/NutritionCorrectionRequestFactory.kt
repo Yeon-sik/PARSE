@@ -1,18 +1,18 @@
 package com.pricetrace.receiptscanner.nutrition
 
+import com.pricetrace.receiptscanner.correction.CorrectionPrivacy
+import com.pricetrace.receiptscanner.correction.CorrectionRequestGuard
 import com.pricetrace.receiptscanner.ocr.OcrDocument
 import com.pricetrace.receiptscanner.ocr.OcrLine
 import java.util.Locale
 
 object NutritionCorrectionRequestFactory {
-    private const val MAX_EVIDENCE_LINES = 48
-
     fun create(
         draft: NutritionLabelDraft,
         ocrDocument: OcrDocument,
     ): NutritionCorrectionRequest {
         val allLines = ocrDocument.lines.sortedWith(compareBy(OcrLine::pageIndex, OcrLine::recognitionOrder))
-        val usableLines = allLines.filterNot { isSensitive(it.text) }
+        val usableLines = allLines.filterNot { CorrectionPrivacy.isSensitiveProductText(it.text) }
         val nutritionHeaderIndex = usableLines.indexOfFirst { isNutritionHeader(it.text) }
         val productContext = usableLines
             .take(if (nutritionHeaderIndex >= 0) nutritionHeaderIndex else 8)
@@ -43,12 +43,14 @@ object NutritionCorrectionRequestFactory {
                 sourceLineIds = fieldSources[field.wireKey].orEmpty().distinct(),
             )
         }
-        val initialTargets = currentTargets.filter { it.sourceLineIds.isNotEmpty() }
+        val initialTargets = currentTargets.filter {
+            it.sourceLineIds.isNotEmpty() && it.currentValue?.let(CorrectionPrivacy::isSensitiveProductText) != true
+        }
         val evidenceIds = initialTargets.flatMap(NutritionCorrectionTarget::sourceLineIds).toSet()
         val evidenceLines = usableLines
             .asSequence()
             .filter { it.id in evidenceIds }
-            .take(MAX_EVIDENCE_LINES)
+            .take(CorrectionRequestGuard.NUTRITION_LINES)
             .map { line ->
                 NutritionCorrectionEvidenceLine(
                     id = line.id,
@@ -107,8 +109,6 @@ object NutritionCorrectionRequestFactory {
             .any(normalized::contains)
     }
 
-    private fun isSensitive(text: String): Boolean = sensitiveMarkers.any { it.containsMatchIn(text) }
-
     private val basisMarkers = listOf(
         "제공량",
         "제공분량",
@@ -137,12 +137,5 @@ object NutritionCorrectionRequestFactory {
     private val fieldExcludedAliases = mapOf(
         NutritionField.FAT_GRAMS to listOf("포화지방", "트랜스지방", "saturatedfat", "transfat"),
         NutritionField.SUGARS_GRAMS to listOf("첨가당", "첨가당류", "addedsugar", "addedsugars"),
-    )
-
-
-    private val sensitiveMarkers = listOf(
-        Regex("[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", RegexOption.IGNORE_CASE),
-        Regex("(?<!\\d)0\\d{1,2}[- )]?\\d{3,4}[- ]?\\d{4}(?!\\d)"),
-        Regex("(?:카드|승인|거래|회원|주민)\\s*(?:번호|ID|아이디)?", RegexOption.IGNORE_CASE),
     )
 }

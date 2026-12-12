@@ -10,13 +10,12 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 object ReceiptCorrectionPrompt {
-    const val VERSION = "gemini-receipt-preflight.v3"
+    const val VERSION = "gemini-receipt-preflight.v4"
 
     private val json = Json { prettyPrint = false }
 
     fun build(request: ReceiptCorrectionRequest): String {
         val payload = buildJsonObject {
-            put("documentId", request.documentId)
             put("targets", buildJsonArray {
                 request.targets.forEach { target ->
                     add(

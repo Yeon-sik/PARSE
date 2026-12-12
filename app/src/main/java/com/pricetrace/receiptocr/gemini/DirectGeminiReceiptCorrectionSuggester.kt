@@ -1,5 +1,6 @@
 package com.pricetrace.receiptocr.gemini
 
+import com.pricetrace.receiptscanner.correction.CorrectionRequestGuard
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionBatch
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionCandidate
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionFailureReason
@@ -50,7 +51,7 @@ internal class DirectGeminiReceiptCorrectionSuggester(
     override suspend fun suggest(request: ReceiptCorrectionRequest): ReceiptCorrectionOutcome {
         val apiKey = apiKeyProvider()?.trim()?.takeIf(String::isNotEmpty)
             ?: return ReceiptCorrectionOutcome.Failure(ReceiptCorrectionFailureReason.NOT_CONFIGURED)
-        if (request.targets.isEmpty() || request.evidenceLines.isEmpty()) {
+        if (!CorrectionRequestGuard.allows(request)) {
             return ReceiptCorrectionOutcome.Failure(ReceiptCorrectionFailureReason.NO_ELIGIBLE_EVIDENCE)
         }
 

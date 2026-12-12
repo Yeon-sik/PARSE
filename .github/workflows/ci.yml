@@ -43,8 +43,10 @@ jobs:
         run: chmod +x gradlew
       - name: Prepare non-secret build configuration
         run: python3 .github/prepare-ci-env.py
-      - name: Run app unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Check CI setup and platform color parity
+        run: python3 scripts/check-android-invariants.py
+      - name: Run app and receipt scanner unit tests
+        run: ./gradlew :app:testDebugUnitTest :receipt-scanner:testDebugUnitTest --stacktrace
 
   desktop:
     name: Desktop tests

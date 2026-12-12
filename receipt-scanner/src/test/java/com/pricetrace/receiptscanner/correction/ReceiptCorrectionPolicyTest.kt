@@ -14,6 +14,26 @@ class ReceiptCorrectionPolicyTest {
     private val ocrDocument = SyntheticFixtures.ocrDocument()
 
     @Test
+    fun mixedMerchantEvidenceAndDraftValuesAreFilteredBeforeCropping() {
+        val page = ocrDocument.pages.single()
+        val block = page.blocks.single()
+        val lines = block.lines.map {
+            if (it.id == "ocr_line_0") it.copy(text = "가상마트 4111-1111-1111-1111") else it
+        }
+        val mixed = ocrDocument.copy(pages = listOf(page.copy(blocks = listOf(block.copy(lines = lines)))))
+        val receipt = correctionReceipt()
+        val request = ReceiptCorrectionRequestFactory.create(
+            receipt.copy(merchant = receipt.merchant.copy(name = "가상마트 회원번호 7777")),
+            mixed,
+        )
+        assertNull(request.targets.first { it.fieldPath == "merchant.name" }.currentValue)
+        assertFalse(request.evidenceLines.any { it.id == "ocr_line_0" })
+        assertFalse(request.targets.any { "ocr_line_0" in it.sourceLineIds })
+        assertTrue(request.evidenceLines.any { it.id == "ocr_line_1" })
+        assertTrue(CorrectionRequestGuard.allows(request))
+    }
+
+    @Test
     fun `request contains only line item evidence instead of full receipt OCR`() {
         val request = ReceiptCorrectionRequestFactory.create(
             correctionReceipt(),

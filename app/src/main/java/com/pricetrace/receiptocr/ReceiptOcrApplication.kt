@@ -1,6 +1,7 @@
 package com.pricetrace.receiptocr
 
 import android.app.Application
+import com.pricetrace.receiptocr.information.PrescriptionShareCache
 import com.pricetrace.receiptocr.gemini.DirectGeminiReceiptCorrectionSuggester
 import com.pricetrace.receiptocr.gemini.DirectGeminiNutritionCorrectionSuggester
 import com.pricetrace.receiptocr.gemini.EncryptedGeminiApiKeyStore
@@ -43,6 +44,11 @@ import com.pricetrace.receiptocr.evidence.AndroidEvidenceSupabaseStore
 import com.pricetrace.receiptscanner.ingestion.EvidenceSupabaseArchivePort
 
 class ReceiptOcrApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        PrescriptionShareCache(cacheDir).resumeCleanup()
+    }
+
     val container: AppContainer by lazy { AppContainer(this) }
 }
 

@@ -1,3 +1,4 @@
+import com.android.build.api.variant.BuildConfigField
 import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.util.Base64
@@ -70,7 +71,7 @@ private fun looksLikeServiceRoleKey(key: String): Boolean {
     }.getOrDefault(false)
 }
 
-private fun validNutritionUrl(rawUrl: String): Boolean {
+private fun validSupabaseUrl(rawUrl: String): Boolean {
     val uri = runCatching { URI(rawUrl.trim().trimEnd('/')) }.getOrNull() ?: return false
     return uri.scheme.equals("https", ignoreCase = true) &&
         !uri.host.isNullOrBlank() &&
@@ -81,132 +82,65 @@ private fun validNutritionUrl(rawUrl: String): Boolean {
 
 private val fallbackGeminiModel = "gemini-3.5-flash-lite"
 
-val dotEnvFile = rootProject.file(".env")
-val dotEnv = readDotEnv(dotEnvFile)
-val requiredDotEnvKeys = setOf(
-    "NUTRITION_SUPABASE_URL",
-    "NUTRITION_SUPABASE_ANON_KEY",
-    "EMAIL",
-    "PASSWORD",
-    "GEMINI_API_KEY",
-    "GEMINI_MODEL",
-)
-require(dotEnvFile.isFile) {
-    "Root .env is required for this build. Copy .env.example and provide all required values."
-}
-require(requiredDotEnvKeys.all { it in dotEnv }) {
-    "Root .env must define all required keys: ${requiredDotEnvKeys.joinToString()}."
-}
-require(requiredDotEnvKeys.all { !dotEnv[it].isNullOrEmpty() }) {
-    "Root .env required values must not be empty."
-}
-val configuredNutritionUrl = dotEnv["NUTRITION_SUPABASE_URL"].orEmpty().trim().trimEnd('/')
-val configuredNutritionKey = dotEnv["NUTRITION_SUPABASE_ANON_KEY"].orEmpty().trim()
-val configuredNutritionEmail = dotEnv["EMAIL"].orEmpty()
-val configuredNutritionPassword = dotEnv["PASSWORD"].orEmpty()
-val configuredPriceTraceUrl = dotEnv["PRICETRACE_SUPABASE_URL"].orEmpty().trim().trimEnd('/')
-val configuredPriceTraceKey = dotEnv["PRICETRACE_SUPABASE_PUBLISHABLE_KEY"].orEmpty().trim()
-val configuredCashOsUrl = dotEnv["CASHOS_SUPABASE_URL"].orEmpty().trim().trimEnd('/')
-val configuredCashOsKey = dotEnv["CASHOS_SUPABASE_PUBLISHABLE_KEY"].orEmpty().trim()
-val configuredEvidenceUrl = dotEnv["EVIDENCE_SUPABASE_URL"].orEmpty().trim().trimEnd('/')
-val configuredEvidenceKey = dotEnv["EVIDENCE_SUPABASE_PUBLISHABLE_KEY"].orEmpty().trim()
-val configuredGeminiApiKey = dotEnv["GEMINI_API_KEY"].orEmpty().trim()
-val configuredGeminiModel = dotEnv["GEMINI_MODEL"].orEmpty().trim()
-
-val hasNutritionPair = configuredNutritionUrl.isNotBlank() && configuredNutritionKey.isNotBlank()
-val defaultNutritionUrl = if (!hasNutritionPair) {
-    if (configuredNutritionUrl.isNotBlank() || configuredNutritionKey.isNotBlank()) {
-        logger.warn("PriceTrace: NUTRITION_SUPABASE_URL and NUTRITION_SUPABASE_ANON_KEY must be provided together; ignoring both")
-    }
-    ""
-} else {
-    require(validNutritionUrl(configuredNutritionUrl)) {
-        "NUTRITION_SUPABASE_URL must be an HTTPS URL without query, fragment, or user info"
-    }
-    require(configuredNutritionKey.length in 20..4096 && configuredNutritionKey.none(Char::isWhitespace)) {
-        "NUTRITION_SUPABASE_ANON_KEY must be a non-whitespace publishable/anon key"
-    }
-    require(!looksLikeServiceRoleKey(configuredNutritionKey)) {
-        "NUTRITION_SUPABASE_ANON_KEY must not be a service_role/secret key"
-    }
-    configuredNutritionUrl
-}
-val defaultNutritionKey = if (defaultNutritionUrl.isBlank()) "" else configuredNutritionKey
-val hasPriceTracePair = configuredPriceTraceUrl.isNotBlank() && configuredPriceTraceKey.isNotBlank()
-val defaultPriceTraceUrl = if (!hasPriceTracePair) {
-    if (configuredPriceTraceUrl.isNotBlank() || configuredPriceTraceKey.isNotBlank()) {
-        logger.warn(
-            "PriceTrace: PRICETRACE_SUPABASE_URL and PRICETRACE_SUPABASE_PUBLISHABLE_KEY " +
-                "must be provided together; ignoring both",
-        )
-    }
-    ""
-} else {
-    require(validNutritionUrl(configuredPriceTraceUrl)) {
-        "PRICETRACE_SUPABASE_URL must be an HTTPS URL without query, fragment, or user info"
-    }
-    require(configuredPriceTraceKey.length in 20..4096 && configuredPriceTraceKey.none(Char::isWhitespace)) {
-        "PRICETRACE_SUPABASE_PUBLISHABLE_KEY must be a non-whitespace publishable/anon key"
-    }
-    require(!looksLikeServiceRoleKey(configuredPriceTraceKey)) {
-        "PRICETRACE_SUPABASE_PUBLISHABLE_KEY must not be a service_role/secret key"
-    }
-    configuredPriceTraceUrl
-}
-val defaultPriceTraceKey = if (defaultPriceTraceUrl.isBlank()) "" else configuredPriceTraceKey
-val hasCashOsPair = configuredCashOsUrl.isNotBlank() && configuredCashOsKey.isNotBlank()
-val defaultCashOsUrl = if (!hasCashOsPair) {
-    if (configuredCashOsUrl.isNotBlank() || configuredCashOsKey.isNotBlank()) {
-        logger.warn(
-            "PriceTrace: CASHOS_SUPABASE_URL and CASHOS_SUPABASE_PUBLISHABLE_KEY " +
-                "must be provided together; ignoring both",
-        )
-    }
-    ""
-} else {
-    require(validNutritionUrl(configuredCashOsUrl)) {
-        "CASHOS_SUPABASE_URL must be an HTTPS URL without query, fragment, or user info"
-    }
-    require(configuredCashOsKey.length in 20..4096 && configuredCashOsKey.none(Char::isWhitespace)) {
-        "CASHOS_SUPABASE_PUBLISHABLE_KEY must be a non-whitespace publishable/anon key"
-    }
-    require(!looksLikeServiceRoleKey(configuredCashOsKey)) {
-        "CASHOS_SUPABASE_PUBLISHABLE_KEY must not be a service_role/secret key"
-    }
-    configuredCashOsUrl
-}
-val defaultCashOsKey = if (defaultCashOsUrl.isBlank()) "" else configuredCashOsKey
-val hasEvidencePair = configuredEvidenceUrl.isNotBlank() && configuredEvidenceKey.isNotBlank()
-val defaultEvidenceUrl = if (!hasEvidencePair) {
-    if (configuredEvidenceUrl.isNotBlank() || configuredEvidenceKey.isNotBlank()) {
-        logger.warn("PriceTrace: EVIDENCE_SUPABASE_URL and EVIDENCE_SUPABASE_PUBLISHABLE_KEY must be provided together; ignoring both")
-    }
-    ""
-} else {
-    require(validNutritionUrl(configuredEvidenceUrl)) {
-        "EVIDENCE_SUPABASE_URL must be an HTTPS URL without query, fragment, or user info"
-    }
-    require(configuredEvidenceKey.length in 20..4096 && configuredEvidenceKey.none(Char::isWhitespace)) {
-        "EVIDENCE_SUPABASE_PUBLISHABLE_KEY must be a non-whitespace publishable key"
-    }
-    require(!looksLikeServiceRoleKey(configuredEvidenceKey)) {
-        "EVIDENCE_SUPABASE_PUBLISHABLE_KEY must not be a service_role/secret key"
-    }
-    configuredEvidenceUrl
-}
-val defaultEvidenceKey = if (defaultEvidenceUrl.isBlank()) "" else configuredEvidenceKey
-val defaultGeminiModel = configuredGeminiModel
-    .takeIf { it.matches(Regex("[A-Za-z0-9._:-]{1,128}")) }
-    ?: fallbackGeminiModel
-
-if (dotEnvFile.isFile) {
-    logger.lifecycle(
-        "PriceTrace: loaded all ${dotEnv.size} .env values into the application build. " +
-            "Nutrition=${defaultNutritionUrl.isNotBlank()}, Gemini=${configuredGeminiApiKey.isNotBlank()}, " +
-            "account=${configuredNutritionEmail.isNotBlank() && configuredNutritionPassword.isNotBlank()}, model=$defaultGeminiModel.",
+private fun personalBuildFields(dotEnvFile: File): Map<String, BuildConfigField<String>> {
+    val dotEnv = readDotEnv(dotEnvFile)
+    val requiredDotEnvKeys = setOf(
+        "NUTRITION_SUPABASE_URL",
+        "NUTRITION_SUPABASE_ANON_KEY",
+        "EMAIL",
+        "PASSWORD",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
     )
-} else {
-    logger.lifecycle("PriceTrace: .env not found")
+    require(dotEnvFile.isFile) {
+        "Root .env is required for personal debug builds. Copy .env.example and provide all required values."
+    }
+    require(requiredDotEnvKeys.all { it in dotEnv }) {
+        "Root .env must define all required keys: ${requiredDotEnvKeys.joinToString()}."
+    }
+    require(requiredDotEnvKeys.all { !dotEnv[it].isNullOrEmpty() }) {
+        "Root .env required values must not be empty."
+    }
+    val fields = mutableMapOf<String, String>()
+    fun addConnection(name: String, keyName: String = "${name}_SUPABASE_PUBLISHABLE_KEY") {
+        val urlName = "${name}_SUPABASE_URL"
+        val url = dotEnv[urlName].orEmpty().trim().trimEnd('/')
+        val key = dotEnv[keyName].orEmpty().trim()
+        if (url.isBlank() || key.isBlank()) {
+            require(name != "NUTRITION") { "Nutrition requires both a URL and an anon key." }
+            if (url.isNotBlank() || key.isNotBlank()) {
+                logger.warn("$urlName and $keyName must be provided together; ignoring both")
+            }
+            return
+        }
+        require(validSupabaseUrl(url)) {
+            "$urlName must be an HTTPS URL without query, fragment, or user info"
+        }
+        require(key.length in 20..4096 && key.none(Char::isWhitespace)) {
+            "$keyName must be a non-whitespace publishable/anon key"
+        }
+        require(!looksLikeServiceRoleKey(key)) { "$keyName must not be a service_role/secret key" }
+        fields["DEFAULT_$urlName"] = url
+        fields["DEFAULT_${name}_SUPABASE_PUBLISHABLE_KEY"] = key
+    }
+
+    // Explicit allowlist: never copy unrelated .env entries into either APK.
+    addConnection("NUTRITION", "NUTRITION_SUPABASE_ANON_KEY")
+    addConnection("PRICETRACE")
+    addConnection("CASHOS")
+    addConnection("EVIDENCE")
+    fields["DEFAULT_NUTRITION_EMAIL"] = dotEnv.getValue("EMAIL")
+    fields["DEFAULT_NUTRITION_PASSWORD"] = dotEnv.getValue("PASSWORD")
+    fields["DEFAULT_GEMINI_API_KEY"] = dotEnv.getValue("GEMINI_API_KEY").trim()
+    fields["DEFAULT_GEMINI_MODEL"] = dotEnv.getValue("GEMINI_MODEL").trim()
+        .takeIf { it.matches(Regex("[A-Za-z0-9._:-]{1,128}")) }
+        ?: fallbackGeminiModel
+    return fields.mapValues { (_, value) -> BuildConfigField("String", buildConfigString(value), null) }
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
+    val personalFile = rootProject.file(".env")
+    checkNotNull(variant.buildConfigFields).putAll(providers.provider { personalBuildFields(personalFile) })
 }
 
 android {
@@ -220,21 +154,19 @@ android {
         versionCode = 20
         versionName = "0.2.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "DEFAULT_NUTRITION_SUPABASE_URL", buildConfigString(defaultNutritionUrl))
-        buildConfigField("String", "DEFAULT_NUTRITION_SUPABASE_PUBLISHABLE_KEY", buildConfigString(defaultNutritionKey))
-        buildConfigField("String", "DEFAULT_PRICETRACE_SUPABASE_URL", buildConfigString(defaultPriceTraceUrl))
-        buildConfigField("String", "DEFAULT_PRICETRACE_SUPABASE_PUBLISHABLE_KEY", buildConfigString(defaultPriceTraceKey))
-        buildConfigField("String", "DEFAULT_CASHOS_SUPABASE_URL", buildConfigString(defaultCashOsUrl))
-        buildConfigField("String", "DEFAULT_CASHOS_SUPABASE_PUBLISHABLE_KEY", buildConfigString(defaultCashOsKey))
-        buildConfigField("String", "DEFAULT_EVIDENCE_SUPABASE_URL", buildConfigString(defaultEvidenceUrl))
-        buildConfigField("String", "DEFAULT_EVIDENCE_SUPABASE_PUBLISHABLE_KEY", buildConfigString(defaultEvidenceKey))
-        buildConfigField("String", "DEFAULT_GEMINI_MODEL", buildConfigString(defaultGeminiModel))
-        buildConfigField("String", "DEFAULT_GEMINI_API_KEY", buildConfigString(configuredGeminiApiKey))
-        buildConfigField("String", "DEFAULT_NUTRITION_EMAIL", buildConfigString(configuredNutritionEmail))
-        buildConfigField("String", "DEFAULT_NUTRITION_PASSWORD", buildConfigString(configuredNutritionPassword))
-        dotEnv.forEach { (key, value) ->
-            buildConfigField("String", "ENV_$key", buildConfigString(value))
-        }
+        // Safe defaults for release and any future build type. Only debug reads .env.
+        buildConfigField("String", "DEFAULT_NUTRITION_SUPABASE_URL", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_NUTRITION_SUPABASE_PUBLISHABLE_KEY", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_PRICETRACE_SUPABASE_URL", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_PRICETRACE_SUPABASE_PUBLISHABLE_KEY", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_CASHOS_SUPABASE_URL", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_CASHOS_SUPABASE_PUBLISHABLE_KEY", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_EVIDENCE_SUPABASE_URL", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_EVIDENCE_SUPABASE_PUBLISHABLE_KEY", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_GEMINI_MODEL", buildConfigString(fallbackGeminiModel))
+        buildConfigField("String", "DEFAULT_GEMINI_API_KEY", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_NUTRITION_EMAIL", buildConfigString(""))
+        buildConfigField("String", "DEFAULT_NUTRITION_PASSWORD", buildConfigString(""))
     }
 
     buildTypes {

@@ -6,16 +6,15 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import com.pricetrace.receiptocr.information.InformationArchiveViewModel
+import com.pricetrace.receiptocr.information.PrescriptionShareCache
+import kotlinx.coroutines.CancellationException
 
 class InformationArchiveActivity : ComponentActivity() {
     private val model: InformationArchiveViewModel by viewModels()
@@ -45,21 +44,14 @@ class InformationArchiveActivity : ComponentActivity() {
     private fun shareHealth(id: String, mime: String, source: Boolean) {
         lifecycleScope.launch {
             try {
-                val file = withContext(Dispatchers.IO) {
-                    val directory = File(cacheDir,"health-prescription-share").apply { mkdirs() }
-                    val target = File(directory, "$id.${if (source) "image" else "json"}")
-                    target.outputStream().use { if(source) model.store.exportSource(id,it) else model.store.exportRecord(id,it) }
-                    require(target.length() <= if(source) 25L * 1024 * 1024 else 1024 * 1024) { "전달 가능한 파일 크기를 초과했습니다." }
-                    target
+                PrescriptionShareCache(cacheDir).dispatch(source, { output ->
+                    if (source) model.store.exportSource(id, output) else model.store.exportRecord(id, output)
+                }) { file ->
+                    val uri = FileProvider.getUriForFile(this@InformationArchiveActivity, "$packageName.files", file)
+                    startActivity(prescriptionShareIntent(uri, mime))
                 }
-                val uri = FileProvider.getUriForFile(this@InformationArchiveActivity,"$packageName.files",file)
-                startActivity(Intent(Intent.ACTION_SEND).apply {
-                    type=mime
-                    setPackage("com.yeonsik.health.health_observation_app")
-                    putExtra(Intent.EXTRA_STREAM,uri)
-                    clipData=ClipData.newRawUri("처방 정보",uri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                })
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: android.content.ActivityNotFoundException) {
                 Toast.makeText(this@InformationArchiveActivity,"HealthTrace를 설치·업데이트한 뒤 다시 시도하세요.",Toast.LENGTH_LONG).show()
             } catch (_:Exception) {
@@ -73,3 +65,12 @@ class InformationArchiveActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
     }
 }
+
+internal fun prescriptionShareIntent(uri: android.net.Uri, mime: String) =
+    Intent(Intent.ACTION_SEND).apply {
+        type = mime
+        setPackage("com.yeonsik.health.health_observation_app")
+        putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newRawUri("처방 정보", uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }

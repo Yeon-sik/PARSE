@@ -1,0 +1,838 @@
+{
+  "repository": "Yeon-sik/PARSE",
+  "branch": "feat/parse-release-public",
+  "base_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+  "head_sha": "ca851c097b989bc7e3b3de2b0bd7ac54120a4a7b",
+  "local_only": true,
+  "date_kst": "2026-12-13",
+  "decision_owner": "통합 관제탑",
+  "report": "docs/validation/parse-task-results.md",
+  "audit_snapshot": "PARSE-candidates.json",
+  "scope": {
+    "production_queries": 0,
+    "production_writes": 0,
+    "deployments": 0,
+    "ownership_changes": 0,
+    "remote_ci_run": false,
+    "physical_device_verified": false,
+    "emulator_stopped": true
+  },
+  "verification": {
+    "jvm": {
+      "total": 893,
+      "passed": 888,
+      "skipped": 5,
+      "failed": 0,
+      "skipped_classes": [
+        "PriceTraceBrandLiveSmokeTest",
+        "InformationDeliveryLiveTest",
+        "DesktopApprovedCheckpointRecoveryTest",
+        "DesktopApprovedReceiptNutritionLinkTest",
+        "DesktopCheckpointRemoteIntegrationTest"
+      ]
+    },
+    "android_intermediate_build": {
+      "api": 34,
+      "room_pass": 6,
+      "app_pass": 13,
+      "synthetic_upgrade": {
+        "before": "d222456eed8e7cacb743d9580d8d6345474ecd6e",
+        "schema_versions": [
+          13,
+          14
+        ],
+        "table_counts": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "file_hash_unchanged": true,
+        "signer_equal": true,
+        "encrypted_fixture_preserved": true
+      },
+      "final_instrumentation_executed": false
+    },
+    "release": {
+      "apk_entries_checked": 356,
+      "canary_matches": 0,
+      "final_launch_verified": false
+    },
+    "contracts": {
+      "remote_comparison_refs": {
+        "PARSE": "81c017f971fd3427d57a13c1c65be656570bb233",
+        "TERON": "3508d412bc4776e82693a3edf2284a61c4948dc9",
+        "PRIC": "6c74baf9b1f64ba7ba64ce07af88e03e3b40b19c"
+      },
+      "pric_source": "0062cd4",
+      "pric_codec_blob": "c88c5a6b8eba82f73a90449f7313aa0375c8a253",
+      "match": 245,
+      "mismatch": 0,
+      "not_run": 0,
+      "true_means": "parser accepted input",
+      "cases": [
+        {
+          "kind": "cases",
+          "name": "fitness-typed-values",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "cases",
+          "name": "cashos-typed-values",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "cases",
+          "name": "pricetrace-typed-values",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "cases",
+          "name": "healthtrace-typed-values",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "cases",
+          "name": "wrong-schema",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "unknown-root-field",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "wrong-owner-type",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "foreign-field-owner",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "numeric-decimal",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "exponent-decimal",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "leading-zero-decimal",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "string-boolean",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "impossible-calendar-date",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "missing-offset",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "impossible-calendar-time",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "duplicate-fields",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "missing-source-reference",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "duplicate-source-reference",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "duplicate-sources",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "null-optional",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "file-without-hash",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "credential-url",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "file-url",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "unit-on-text",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "missing-value",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "confidence-outside-range",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "confidence-string",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "blank-title",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "cases",
+          "name": "self-correction",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "fitness-same-key-separate-objects",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "raw-cases",
+          "name": "cashos-same-key-separate-objects",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "raw-cases",
+          "name": "pricetrace-same-key-separate-objects",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "raw-cases",
+          "name": "healthtrace-same-key-separate-objects",
+          "expected": true,
+          "PARSE": true,
+          "TERON": true,
+          "LUCA": true,
+          "PRIC": true,
+          "TALA": true
+        },
+        {
+          "kind": "raw-cases",
+          "name": "fitness-duplicate-nested",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "fitness-escaped-duplicate",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "fitness-duplicate-in-array",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "fitness-duplicate-root",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "cashos-duplicate-nested",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "cashos-escaped-duplicate",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "cashos-duplicate-in-array",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "cashos-duplicate-root",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "pricetrace-duplicate-nested",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "pricetrace-escaped-duplicate",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "pricetrace-duplicate-in-array",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "pricetrace-duplicate-root",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "healthtrace-duplicate-nested",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "healthtrace-escaped-duplicate",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "healthtrace-duplicate-in-array",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        },
+        {
+          "kind": "raw-cases",
+          "name": "healthtrace-duplicate-root",
+          "expected": false,
+          "PARSE": false,
+          "TERON": false,
+          "LUCA": false,
+          "PRIC": false,
+          "TALA": false
+        }
+      ]
+    },
+    "sql": {
+      "engine": "PGlite 0.6.3",
+      "fresh_sequence_digest_mismatch_accepted": true,
+      "production": "unverified",
+      "staging": "unverified",
+      "source_sha256": {
+        "infra/evidence-supabase/migrations/20260912_evidence_store.sql": "f3e36975c459c4dcb1702b92eef7865a3b41d363b2780c1d4faa13a57c33c00b",
+        "infra/evidence-supabase/migrations/20260912_evidence_store_followup.sql": "b0a37e4cf2fb22fb3bb916aeda1857ca1f0d1f3224859e075f8ed88a60b95f37",
+        "infra/evidence-supabase/migrations/20260916_canonical_revision_store.sql": "176180761a00af7c307079a6e3e2ac67af1162ca482be8dec2dfea810b3e8218",
+        "infra/evidence-supabase/migrations/20261003_fix_canonical_revision_owner_rls.sql": "9d52e5d74373e2b6cab55c18bd02dd2a60274354a0c66ef733b0a05724667091",
+        "integrations/fitness/supabase/migrations/20261013100505_private_ocr_purchase_nutrition_link.sql": "6cf10761106bd58ae9408281bd86bdb2e972f23815d1ec8aa43e73bca8a04c9c"
+      }
+    },
+    "literal_title_search": {
+      "sample_count": 100,
+      "query_classes": [
+        "name",
+        "date",
+        "amount",
+        "typo"
+      ],
+      "hit_at_5": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "elapsed_us": [
+        36943,
+        37008,
+        32118,
+        36313
+      ],
+      "runs_per_query": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "PARSE-01",
+      "dedupe_key": "release.secret-boundary",
+      "priority": "P0",
+      "assignee": "Codex",
+      "title": "release에 개인 설정이 들어가는 경로 분리",
+      "acceptance": "가짜 키·비밀번호·임의 환경 변수로 비공개 시험 빌드. 배포용 생성 소스·APK·로그에서 표식 0건, 공개 설정만으로 기동, 기존 개인판 세션 유지 확인.",
+      "result": "로컬 통과",
+      "observations": "배포 빌드에서 개인 설정 주입을 분리했다. 합성값 유무에 따른 release BuildConfig 동일, APK 356개 항목과 Gradle 출력의 표식 0건. debug 합성 세션·키 보존 확인.",
+      "limits": "이전 단계에서 축소 빌드 기동을 확인했다. 마지막 변경 이후에는 정적 산출물만 재검증했다. 실제 서명·설치 계정은 미검증.",
+      "evidence": "scripts/verify-android-build-boundary.py",
+      "commits": [
+        "535e6c596d067f98fdc41a5652db0b0328a1cd72",
+        "22acf5852704759a7d6739ddeda987bc4ee91018",
+        "5d65ae6b5ac36524a1ce33319fcf9ca58ac1e5d8"
+      ]
+    },
+    {
+      "id": "PARSE-02",
+      "dedupe_key": "ai.egress.receipt",
+      "priority": "P0",
+      "assignee": "Codex",
+      "title": "Gemini 전송 고지와 요청 본문 일치 검증",
+      "acceptance": "가짜 판매처·카드·회원번호가 섞인 합성 OCR로 모의 전송을 캡처한다. 승인 필드만 허용하고 텍스트·이미지·로그 금지 표식 0건, 미요청 시 호출 0건, 후보 적용 전 확정 0건을 검증한다.",
+      "result": "로컬 통과",
+      "observations": "영수증과 라벨 요청의 허용 필드·수량, 민감값, 이미지 겹침을 검사한다. 로컬 문서 ID는 본문에서 제외했다. 모의 HTTP, 잘못된 요청 차단, 미확정 후보와 합성 영역 검사 통과.",
+      "limits": "인식에서 누락된 글자의 픽셀과 실제 서비스 로그까지 무노출을 보장하지 않는다. 실제 API 호출 0건.",
+      "evidence": "docs/PRIVACY_BOUNDARIES.md",
+      "commits": [
+        "ca1f3faa053f64bacad3df0661f8bceb01c1a162"
+      ]
+    },
+    {
+      "id": "PARSE-03",
+      "dedupe_key": "backend.evidence.owner",
+      "priority": "P0",
+      "assignee": "Astra",
+      "title": "증빙·수정 이력의 소유자 및 마이그레이션 대조",
+      "acceptance": "4개 증빙 SQL과 연동 SQL을 환경별로 적용·불일치·미확인으로 구분한다. 승인된 격리 DB에서 A 본인 성공, B·익명·다른 부모·수정된 지문 거부를 smoke와 대조한다. 운영 실행 0건.",
+      "result": "P0 결정 필요",
+      "observations": "증빙 SQL 4개와 영양 링크 SQL 1개를 격리 적용했다. 본인·타인·익명·다른 부모·중복·형식 위반 정책을 확인했다. 새 순번에서 본문과 무관한 지문이 허용됐다.",
+      "limits": "무결성 판정 주체와 해시 규칙 확정 후 새 순번 위조 거부 검증이 필요하다. 운영·스테이징 적용 이력은 미확인.",
+      "evidence": "docs/validation/parse-owner-check.md",
+      "commits": [
+        "86416611f35690ba4193586c374798dbb222e719"
+      ]
+    },
+    {
+      "id": "PARSE-04",
+      "dedupe_key": "parse.fork-reconciliation",
+      "priority": "P0",
+      "assignee": "Codex",
+      "title": "이슈 #35의 잔여 호환성 판정",
+      "acceptance": "4개 분기별 차이 판정표, 지점·옵션·영양·후보 A/B의 승인/수정/재시작 회귀 통과. 구 버전에서 시험 업그레이드 전후 DB 행·파일 해시·서명 대조, UI와 저장소 링크 점검. 실제 로그인 증거는 별도 표시.",
+      "result": "부분 검증",
+      "observations": "4개 분기 비교 및 기존 통합 판정, 후보 A/B 회귀, 구버전 debug 덮어 설치에서 DB 7개 테이블·파일·합성 세션 일치. 구 GitHub 링크 6건 정정.",
+      "limits": "실제 PRIC 계정과 사용자 서명 설치의 인수 확인이 남았다. 이슈 #35의 원격 상태는 변경하지 않았다.",
+      "evidence": "docs/validation/parse-recovery.md",
+      "commits": [
+        "e2832548b2e29f300ae6a851fc9a87adda08258d",
+        "56fbfd27e7cb919310aace20c2348fa5941598f1"
+      ]
+    },
+    {
+      "id": "PARSE-05",
+      "dedupe_key": "information-record.v1.conformance",
+      "priority": "P1",
+      "assignee": "Codex",
+      "title": "5개 저장소의 v1 계약 적합성 결과 통합",
+      "acceptance": "각 구현의 29개 구조화 및 20개 원문 사례 결과와 미실행을 분리해 기록한다. 예상 불일치 0건, 의도적 한 건 변경은 실패, CRLF·파일 끝 개행 차이는 통과한다.",
+      "result": "로컬 통과",
+      "observations": "5종 구현 각각 29개 구조화·20개 원문 판정 일치. 의도적 내용 변경 실패, CRLF·파일 끝 개행 허용.",
+      "limits": "코덱 수준 비교다. 제품별 전체 CI와 예외 메시지 동일성은 범위 밖이다.",
+      "evidence": "docs/validation/parse-contract-matrix.md",
+      "commits": [
+        "4e9d27e84a4db88333d2298c93ab46b00742669d"
+      ]
+    },
+    {
+      "id": "PARSE-06",
+      "dedupe_key": "parse.projection-recovery",
+      "priority": "P1",
+      "assignee": "Astra",
+      "title": "승인된 문서의 부분 성공·복구 규칙 검증",
+      "acceptance": "동일 문서 재시도, 응답 유실, 로컬 저장 직전 종료, A 유지/B 수정, 계정 전환, 종속 단계 실패를 양쪽 저장소에서 재생한다. 승인 없는 쓰기 0건, 논리 효과 1회, 성공한 무관 단계 유지, 불확실하면 재확인 상태를 검증한다.",
+      "result": "결정 필요",
+      "observations": "Room과 desktop에서 응답 유실·저장 직전 실패·다른 소유자 거절을 재생했다. 모의 수신기에서 승인 전 쓰기 0건, 재시도 논리 효과 1회, 무관한 성공 상태 보존.",
+      "limits": "전용 경로 최초 대상 계정 저장과 구자료 처리 정책, 수신 측 중복 방지 계약이 필요하다. 동일 계정 보장은 모의 수신기 범위다.",
+      "evidence": "docs/validation/parse-recovery.md",
+      "commits": [
+        "e2832548b2e29f300ae6a851fc9a87adda08258d"
+      ]
+    },
+    {
+      "id": "PARSE-07",
+      "dedupe_key": "identity.destination-binding",
+      "priority": "P1",
+      "assignee": "Codex",
+      "title": "수신 계정과 재인증 경계 테스트",
+      "acceptance": "요청 준비 후 계정 변경, 토큰 갱신 중 로그아웃, 서버 교체, 다른 사용자 토큰 응답을 주입한다. 다른 계정에 쓰기 0건, 재확인 유도, 원본 유지, 로그 내 토큰 0건.",
+      "result": "로컬 통과",
+      "observations": "검토함 전송 시 서버·계정·토큰 변경과 로그아웃을 재검사한다. 동일 프로세스의 복수 게이트웨이가 인증 저장과 변경을 조율한다.",
+      "limits": "이미 시작된 요청 취소와 프로세스 간 원자성, 별도 전용 전송에는 적용되지 않는다.",
+      "evidence": "docs/validation/parse-delivery.md",
+      "commits": [
+        "cfd8a2142922fdbd2203aee10cdc444d826abed2"
+      ]
+    },
+    {
+      "id": "PARSE-08",
+      "dedupe_key": "ci.android-scanner",
+      "priority": "P1",
+      "assignee": "Codex",
+      "title": "검사 누락과 로컬 초기화 덮어쓰기 방지",
+      "acceptance": "폐기 가능한 복사본에서 기존 .env 표식 보존과 빈 환경 초기화를 모두 확인한다. :receipt-scanner:testDebugUnitTest 실패가 CI 실패로 이어지고 기존 3개 JVM 및 Room 검사가 유지되는지 확인한다.",
+      "result": "로컬 통과",
+      "observations": "CI 준비 시 기존 .env를 보존한다. scanner 단위 시험을 CI 명령에 포함했다. 임시 복사본에서 의도적 scanner 실패 시 명령 종료 코드 1. Room 필터에 복구 시험 추가.",
+      "limits": "GitHub Actions는 실행하지 않았다. 병합 시 별도 CI 변경과 조율한다.",
+      "evidence": "scripts/check-android-invariants.py",
+      "commits": [
+        "601ed2d1a6c8394eea37ebbfab305910fa994609",
+        "e2832548b2e29f300ae6a851fc9a87adda08258d"
+      ]
+    },
+    {
+      "id": "PARSE-09",
+      "dedupe_key": "parse.recovery.manifest",
+      "priority": "P1",
+      "assignee": "Astra",
+      "title": "원문·수정 이력·전송 상태 복원 설계",
+      "acceptance": "합성 Room 구버전·v14와 desktop 세션을 별도 빈 위치에 복원한다. 해시·행 수·수정 순서·승인 지문 대조, 손상·중복·잘린 파일 거부, 자격증명·자동 전송 0건, 원본 불변을 증명한다.",
+      "result": "설계·모의 검증",
+      "observations": "v1 복사본 이전, v14 상태·승인 지문, desktop 원본과 첨부·이력·절단 거부 및 번들 손상 검증. 복구 제외 자료와 중단 기준을 명시했다.",
+      "limits": "통합 백업 도구나 로그인 키 복구는 범위 밖이다. 실데이터 복구와 전용 계정 재연결 정책은 미검증.",
+      "evidence": "docs/validation/parse-recovery.md",
+      "commits": [
+        "e2832548b2e29f300ae6a851fc9a87adda08258d"
+      ]
+    },
+    {
+      "id": "PARSE-10",
+      "dedupe_key": "handoff.private-cache",
+      "priority": "P1",
+      "assignee": "Codex",
+      "title": "처방 공유 임시본의 수명 검증",
+      "acceptance": "합성 파일로 한도 경계, 미설치, 읽기 지연, 앱 재시작, 만료를 재현한다. 허용 시간 내 수신 성공, 만료 후 임시본 0개, 쓰기 권한 없음, 원본 해시 동일을 확인한다.",
+      "result": "부분 검증",
+      "observations": "처방 사본의 파일별 무작위 이름, 용량 제한, 15분 만료, 읽기 전용 처리와 취소·실패 정리를 적용했다. 정상 전달 후 만료·재시작을 모사해 원본 SHA-256 불변을 확인했다.",
+      "limits": "15분은 임시 정책이다. 앱 중단 시 물리 삭제는 다음 시작에 재개한다. 실제 타 앱 전달과 최종 Intent 계측 추가분은 미실행.",
+      "evidence": "docs/HEALTH_PRESCRIPTION_HANDOFF.md",
+      "commits": [
+        "5de07a87ab12ef07556d665c3e18d4ff853be2b0",
+        "4d1696652da001bceea7165ee14b59c558c89f75"
+      ]
+    },
+    {
+      "id": "PARSE-11",
+      "dedupe_key": "ocr.evidence-evaluation",
+      "priority": "P2",
+      "assignee": "Astra",
+      "title": "OCR·AI 후보의 근거와 검수 비용 평가",
+      "acceptance": "영수증·라벨별 기준선과 변경안을 같은 표본에서 비교한다. 필드 오류·누락·CER·수정 횟수·검수 시간 중앙값·표본 수를 분리하고 근거 없는 자동 확정 0건을 검사한다. 합성 수치를 실측으로 사용하지 않는다.",
+      "result": "합성 기준선",
+      "observations": "영수증·라벨 각 3종의 기준과 오류 주입을 비교했다. 기준 오류 0건, 변경 입력 각각 오독 2·누락 2. 자동 확정 0건.",
+      "limits": "검수 시간은 모의값이다. 실제 이미지·AI의 품질 판단은 승인된 정답셋과 실측 시간 자료가 필요하다.",
+      "evidence": "docs/validation/parse-ocr-evaluation.md",
+      "commits": [
+        "a1eae14e7f3c3a40b004cf38a5b906bf5c584952"
+      ]
+    },
+    {
+      "id": "PARSE-12",
+      "dedupe_key": "transport.error-taxonomy",
+      "priority": "P2",
+      "assignee": "Codex",
+      "title": "API 실패 분류와 재시도 안내 대조",
+      "acceptance": "모의 400/401/403/409/422/429/5xx·타임아웃·취소를 주입한다. 충돌은 정정, 권한은 재확인, 모호한 성공은 조회 우선, 취소는 전파, 무제한 재시도 0건을 검증한다.",
+      "result": "로컬 통과",
+      "observations": "400·401·403·409·422·429·5xx·타임아웃·취소를 구분한다. 불확실한 재시도는 기존 수신 기록 조회부터 실행한다.",
+      "limits": "자동 반복 제출은 없다. 실제 서버 중복 방지는 수신 측 계약에 의존한다.",
+      "evidence": "docs/validation/parse-delivery.md",
+      "commits": [
+        "cfd8a2142922fdbd2203aee10cdc444d826abed2"
+      ]
+    },
+    {
+      "id": "PARSE-13",
+      "dedupe_key": "diagnostics.redaction",
+      "priority": "P2",
+      "assignee": "Codex",
+      "title": "개인정보를 뺀 장애 진단 형식",
+      "acceptance": "가짜 메일·식별자·토큰·본문·경로가 든 오류를 넣어 출력 금지값 0건과 단계별 재구성 가능 여부를 확인한다. 외부 자동 업로드 0건.",
+      "result": "로컬 통과",
+      "observations": "상태·단계·고정 오류 코드·시도 횟수만 진단 JSON으로 허용한다. 민감 표식 제외와 취소 전파를 확인했다.",
+      "limits": "외부 자동 수집 0건. 로컬 저널 원본은 개인정보가 포함되어 공유 대상에서 제외한다.",
+      "evidence": "docs/validation/parse-delivery.md",
+      "commits": [
+        "cfd8a2142922fdbd2203aee10cdc444d826abed2"
+      ]
+    },
+    {
+      "id": "PARSE-14",
+      "dedupe_key": "design.semantic-colors",
+      "priority": "P3",
+      "assignee": "Codex",
+      "title": "플랫폼별 의미 색상 차이 관리",
+      "acceptance": "공통 키·색상 차이 0건 또는 사유 기록, payment 예외 유지, 양쪽 라이트·다크의 경고·비활성 상태 확인.",
+      "result": "로컬 통과",
+      "observations": "Android·desktop 공통 라이트·다크 토큰과 경고·비활성 상태 정의를 대조했다. desktop payment 예외를 유지했다.",
+      "limits": "소스 정의 비교다. 실제 화면 대비와 접근성의 시각 검사는 포함하지 않았다.",
+      "evidence": "scripts/check-android-invariants.py",
+      "commits": [
+        "601ed2d1a6c8394eea37ebbfab305910fa994609"
+      ]
+    },
+    {
+      "id": "PARSE-15",
+      "dedupe_key": "archive.search-baseline",
+      "priority": "P3",
+      "assignee": "Codex",
+      "title": "보관함 검색 수요와 기준선 확인",
+      "acceptance": "이름·날짜·금액·오탈자 질의의 상위 5개 적중과 응답시간을 기록한다. 삭제·계정 전환 후 노출 0건, 외부 요청 0건. 미충족 사례가 없으면 종료한다.",
+      "result": "합성 기준선",
+      "observations": "100건 제목 부분 일치 검색에서 이름·날짜·금액 상위 5개 적중, 오탈자 미적중. 삭제 및 다른 저장 루트에서 결과 0건.",
+      "limits": "저장 루트 전환은 로그인 전환 모사다. 실수요는 미확인이다. 사용자용 검색이나 임베딩을 추가하지 않았다.",
+      "evidence": "app/src/test/java/com/pricetrace/receiptocr/information/ArchiveSearchBaselineTest.kt",
+      "commits": [
+        "a1eae14e7f3c3a40b004cf38a5b906bf5c584952"
+      ]
+    }
+  ],
+  "snapshot_note": "병합 전 로컬 검증 결과. 공개용 문서 이외의 소스와 시험은 검증본과 동일하다."
+}

@@ -98,6 +98,7 @@ object ReceiptMerchantFieldSemantics {
     fun isMerchantFieldPath(fieldPath: String): Boolean = fieldPath in FIELD_PATHS
 
     fun isPotentialEvidence(text: String): Boolean = text.isNotBlank() &&
+        !CorrectionPrivacy.isPrivate(text) &&
         !blockedEvidence.containsMatchIn(text) &&
         !email.containsMatchIn(text)
 
