@@ -10,7 +10,7 @@ Gemini는 OCR 엔진의 대체물이 아닙니다.
 로컬 ML Kit OCR
   -> 규칙 파서 초안
   -> 사용자가 Gemini 요청
-  -> 기존 상품 행의 교정 후보
+  -> 판매처 필드와 기존 상품 행의 교정 후보
   -> 앱 정책 재검증
   -> 사용자가 후보별 적용 또는 무시
   -> 기존 최종 검수
@@ -19,8 +19,8 @@ Gemini는 OCR 엔진의 대체물이 아닙니다.
 ## API 키 연결
 
 1. [Google AI Studio API 키 안내](https://ai.google.dev/gemini-api/docs/api-key)에서 키를 준비합니다.
-2. 루트 `.env`의 `GEMINI_API_KEY`와 `GEMINI_MODEL`에 값을 넣습니다.
-3. `assembleDebug` 또는 `assembleRelease`를 실행하면 API 키가 앱에 자동 적용됩니다.
+2. 개인용 debug 빌드는 루트 `.env`의 `GEMINI_API_KEY`와 `GEMINI_MODEL`에 값을 넣습니다.
+3. `assembleDebug`는 개인용 키를 기본값으로 적용합니다. `assembleRelease`는 `.env`를 읽지 않습니다. release에서 Gemini를 사용하려면 앱의 API 설정에서 키를 저장합니다.
 4. 앱에서 영수증의 `항목 검수` → `Gemini 교정 제안`으로 이동해 전송 범위를 확인하고 요청합니다.
 5. API 설정 화면에서 다른 키를 입력하면 Keystore 저장 키가 우선 사용됩니다.
 
@@ -28,7 +28,7 @@ Gemini는 OCR 엔진의 대체물이 아닙니다.
 
 이 저장은 평문 파일보다 안전하지만 공개 배포용 비밀 보호를 보장하지 않습니다. 직접 API를 호출하는 모바일 앱의 키는 루팅·디버깅·런타임 계측 환경에서 추출될 수 있습니다. 현재 방식은 소유자가 직접 쓰는 개인 앱 경계입니다. 다른 사용자에게 배포하려면 키를 앱에서 제거하고 인증·사용자별 제한·비용 한도가 있는 백엔드 프록시로 이동해야 합니다. Google도 client-side production 배포에서 키 노출을 금지하고 서버 측 호출을 권장합니다.
 
-## 로컬 `.env`와 빌드 연결
+## 개인용 debug 빌드와 로컬 `.env` 연결
 
 루트 `.env`의 모든 필수 값을 Gradle이 빌드 시 읽어 앱에 연결합니다.
 
@@ -70,15 +70,15 @@ Interactions 응답의 `completed` 상태와 `model_output` text만 읽습니다
 
 사용자가 요청 버튼을 누를 때만 다음을 전송합니다.
 
-- OCR 근거가 있고 아직 사용자가 확인하지 않은 기존 상품 행 최대 12개
+- 판매처명·지점·주소·전화번호·사업자번호 5개 필드의 현재 값과 근거
+- OCR 근거가 있고 아직 사용자가 확인하지 않은 기존 상품 행 최대 7개
 - 각 행의 상품명, 수량, 단가, 행 금액과 source line ID
-- 사업자번호·전화·카드·거래번호·주소 형태 필터를 통과한 source line 문자열
+- 판매처와 상품 행에 연결된 OCR 줄의 문자열. 상품 행의 민감정보 필터는 판매처 근거 줄 전체에 적용되지 않습니다.
 - 각 source line bounding box 주변 JPEG crop 최대 8개, 최대 폭 1600px
 
 전송 계약에서 제외되는 항목:
 
 - 전체 영수증 이미지
-- 판매처명, 지점, 주소, 전화번호, 사업자번호
 - 구매시각, 결제수단, 카드·승인·거래 식별 정보
 - 합계 필드와 사용자가 직접 추가한 행
 
@@ -89,6 +89,11 @@ Interactions 응답의 `completed` 상태와 `model_output` text만 읽습니다
 Gemini는 다음 field path만 제안할 수 있습니다.
 
 ```text
+merchant.name
+merchant.branch_name
+merchant.business_registration_number
+merchant.address
+merchant.phone
 line_items[<existing-line-id>].description
 line_items[<existing-line-id>].quantity
 line_items[<existing-line-id>].unit_price_amount_minor
@@ -99,7 +104,7 @@ line_items[<existing-line-id>].net_amount_minor
 
 - line ID와 field path가 현재 초안에 존재하는가
 - `oldValue`가 현재 값과 같은가
-- 모든 source line이 로컬 OCR에 존재하고 해당 상품 행에 연결되는가
+- 모든 근거 줄이 로컬 OCR에 존재하고 해당 상품 행 또는 판매처 필드와 관련이 있는가
 - 같은 필드의 중복 제안이 없는가
 - 수량과 금액 형식·범위가 유효한가
 - 수량·단가·행 금액이 모두 있으면 곱셈 보존식이 정확히 맞는가

@@ -58,9 +58,9 @@ Fitness 전송 계약, 설정 절차와 실패 경계는 [Fitness 영양성분 �
 - 시간대 근거가 없는 현지시각은 `issued_at`을 만들어 내지 않고 `document.source.notes`의 `purchase_local_time=HH:mm:ss`로 보존해 검수 화면에 표시합니다.
 - `과세물품가액`·`면세물품가액`은 세금 합계로 간주하지 않으며, 세금은 부가세·VAT·세액처럼 명시된 행만 채웁니다.
 - 검수 화면은 이미지 확대, OCR bounding box 연결, 저신뢰 행 강조, 필드·행 편집, 합계 reconciliation, `user_verified` 차단 규칙을 제공합니다.
-- 선택적 Gemini 교정 제안기는 사용자가 버튼을 누른 경우에만 아직 사용자가 확인하지 않은 기존 OCR 상품 행 최대 12개, 그 행이 참조하며 민감정보 형태 필터를 통과한 OCR 문자열, 각 line bounding box 주변 JPEG crop 최대 8개를 Gemini Developer API에 직접 전달합니다. Interactions 요청은 `store=false`이며, 전체 영수증 이미지와 판매처·주소·전화번호·사업자번호·카드·거래 식별 필드는 요청 계약에 포함하지 않습니다.
-- Gemini API 키와 Fitness 계정 정보는 루트 `.env`에서 빌드 시 `BuildConfig`로 주입하고 앱이 자동 사용합니다. API 설정 화면에서도 빌드 기본값이 채워지며, 사용자가 바꾼 Gemini 키는 Android Keystore에 저장합니다. 이 빌드 방식은 APK에서 값이 추출될 수 있으므로 개인용 실기기/내부 빌드로만 사용합니다.
-- Gemini는 상품명·수량·단가·행 금액의 후보만 만들 수 있습니다. 앱이 현재 값, source line, 허용 필드, 중복 제안, 값 형식, `수량 × 단가 = 행 금액`을 다시 검사하며, 통과한 후보도 사용자가 하나씩 적용해야 합니다. 적용 후 신뢰도는 낮게 유지되고 최종 `user_verified` 검수는 그대로 필요합니다.
+- 사용자가 영수증 교정을 요청하면 판매처명·지점·주소·전화번호·사업자번호와 미확인 상품 행 최대 7개의 현재 값, 근거 OCR 줄, 주변 JPEG 이미지 최대 8개가 Gemini Developer API로 전송될 수 있습니다. 전체 영수증 이미지는 보내지 않습니다. 요청 전 [전송 범위](docs/PRIVACY_BOUNDARIES.md)를 확인하세요.
+- 개인용 Android debug 빌드만 루트 `.env`의 Gemini 키와 Fitness 계정을 기본값으로 사용합니다. debug APK에서 값을 추출할 수 있으므로 외부에 배포하지 마세요. release에서는 앱의 API 설정 화면에서 연결 정보를 직접 입력합니다.
+- Gemini는 판매처 필드와 상품명·수량·단가·행 금액의 교정 후보를 제안합니다. 앱이 현재 값, 근거 OCR 줄, 허용 필드, 중복 제안, 값 형식, `수량 × 단가 = 행 금액`을 다시 검사하며, 통과한 후보도 사용자가 하나씩 적용해야 합니다. 최종 `user_verified` 검수는 그대로 필요합니다.
 - OCR이 통째로 놓친 행은 사용자가 직접 추가할 수 있고, 안내문을 상품으로 오인식한 행은 삭제할 수 있습니다. 직접 입력한 행은 OCR 근거 대신 `user_entered:<line_id>` 표식을 `source_line_references`에 남기고, 검수 화면과 내보낸 JSON 모두에서 "OCR 근거 없음"으로 구분됩니다. 이 표식은 확정을 막지 않고 경고로만 표시하며, 근거가 아예 없는 행은 계속 차단합니다. 삭제한 행은 전체 JSON이 수정 이력에 남습니다.
 - 모든 검수 편집은 되돌리기·다시 적용을 지원합니다. 되돌리기는 이력을 지우지 않고 역방향 수정을 새 행으로 추가하므로, 이미 저장된 수정 이력과 어긋나지 않습니다.
 - 합계가 맞지 않으면 차액 원인 후보를 제시합니다. 각 후보의 금액은 초안의 숫자에서 산술로 정해지며(`행 금액 + 차액`), 열화된 감열지에서 섞이기 쉬운 숫자 모양·자릿수 누락·자리 뒤바뀜 규칙은 그 후보를 보여줄지 판단하는 데만 사용합니다. `수량 × 단가` 불일치, 최종 합계 자체의 오인식, 중복 인식된 행, 할인·세금·수수료 행 누락, 누락된 행도 함께 진단합니다. 어떤 후보도 자동 적용하지 않으며, 사용자가 원본과 대조해 적용하면 일반 수정과 동일하게 기록됩니다.
@@ -141,9 +141,11 @@ Desktop 실행:
 
 Desktop credential은 저장소 밖 `.env` 또는 환경변수에서 런타임에 읽습니다. 기본 경로는 `%LOCALAPPDATA%\YeonsikIngestionConsole\.env`이며 `YEONSIK_INGESTION_ENV_FILE`로 바꿀 수 있습니다. 이름 목록은 [desktop-app/.env.example](desktop-app/.env.example)에 있습니다.
 
-### 로컬 `.env` 빌드 연결
+### Android 빌드별 계정 설정
 
-저장소 루트의 `.env`에 아래 6개 값을 채우면 `assembleDebug`/`assembleRelease` 설정 단계에서 모두 `BuildConfig`로 주입합니다.
+**release**는 `.env` 없이 `./gradlew :app:assembleRelease`로 빌드합니다. 서버 URL·공개 키·이메일·비밀번호·Gemini 키의 빌드 기본값은 모두 비어 있습니다. 모델은 기본값을 사용합니다. 이전에 빌드 기본값으로만 제공했던 연결 정보는 앱에서 다시 설정해야 합니다. 기기에 저장된 설정의 읽기 순서는 유지됩니다.
+
+**개인용 debug**는 저장소 루트의 `.env.example`을 `.env`로 복사하고 아래 6개 값을 채웁니다. 선택 연결은 예시 파일에 나열된 URL과 키 쌍만 사용합니다. 임의의 환경 변수를 `ENV_*` 필드로 복사하지 않습니다.
 
 - `NUTRITION_SUPABASE_URL`
 - `NUTRITION_SUPABASE_ANON_KEY` (publishable/anon key만 허용)
@@ -156,7 +158,7 @@ Desktop credential은 저장소 밖 `.env` 또는 환경변수에서 런타임�
 
 6개 키가 없거나 비어 있으면 빌드가 실패합니다. 잘못된 URL·service-role/secret key도 빌드 단계에서 거부합니다. 빌드 로그에는 실제 값이 출력되지 않습니다.
 
-Gemini 교정은 `.env`의 키가 빌드된 개인용 APK에서 자동 활성화됩니다. 공개 배포가 필요하면 이 방식을 제거하고 backend proxy로 전환해야 합니다.
+**빌드 검증** — Android SDK 경로를 `ANDROID_HOME`으로 지정하고 저장소 루트에서 `python scripts/verify-android-build-boundary.py`를 실행합니다. 임시 복사본에서 설정이 없을 때와 합성 계정이 있을 때의 release 설정을 비교하고, debug 허용 목록·Gradle 출력·release APK의 압축 해제된 항목을 검사합니다. 이 검사는 앱 서명이나 외부 AI 전송 정책을 승인하지 않습니다.
 
 실제 기기 또는 에뮬레이터가 연결된 환경에서 UI 테스트를 실행하려면:
 
