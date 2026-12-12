@@ -7,6 +7,7 @@ import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -19,9 +20,11 @@ class ReceiptDatabaseMigrationTest {
     fun migrateFromV1AddsReviewTimestampsWithoutLosingSessions() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         context.deleteDatabase(TEST_DB)
-        val helper = FrameworkSQLiteOpenHelperFactory().create(
+        val sourceName = "$TEST_DB-original"
+        context.deleteDatabase(sourceName)
+        fun createHelper(name: String) = FrameworkSQLiteOpenHelperFactory().create(
             SupportSQLiteOpenHelper.Configuration.builder(context)
-                .name(TEST_DB)
+                .name(name)
                 .callback(
                     object : SupportSQLiteOpenHelper.Callback(1) {
                         override fun onCreate(db: SupportSQLiteDatabase) = Unit
@@ -35,8 +38,8 @@ class ReceiptDatabaseMigrationTest {
                 )
                 .build(),
         )
-        val database = helper.writableDatabase
-        database.apply {
+        val source = createHelper(sourceName)
+        source.writableDatabase.apply {
             execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS `scan_sessions` (
@@ -132,8 +135,19 @@ class ReceiptDatabaseMigrationTest {
                 )
                 """.trimIndent(),
             )
+            execSQL(
+                "INSERT INTO review_edits (edit_id, document_id, field_path, previous_value, new_value, edited_at) VALUES " +
+                    "('second', 'doc-migrate', 'merchant.name', 'B', 'C', '2026-08-03T09:02:00Z'), " +
+                    "('first', 'doc-migrate', 'merchant.name', 'A', 'B', '2026-08-03T09:01:00Z')",
+            )
         }
-
+        source.close()
+        // Exercise the migration against a separate closed-database copy, preserving v1.
+        val original = context.getDatabasePath(sourceName)
+        val originalBytes = original.readBytes()
+        original.copyTo(context.getDatabasePath(TEST_DB))
+        val helper = createHelper(TEST_DB)
+        val database = helper.writableDatabase
         applyMigration(database, 2, ReceiptDatabase.MIGRATION_1_2)
         applyMigration(database, 3, ReceiptDatabase.MIGRATION_2_3)
         applyMigration(database, 4, ReceiptDatabase.MIGRATION_3_4)
@@ -253,8 +267,19 @@ class ReceiptDatabaseMigrationTest {
             assertNull(cursor.getString(7))
         }
 
+        migrated.query("SELECT previous_value, new_value FROM review_edits ORDER BY edited_at").use { cursor ->
+            assertEquals(2, cursor.count)
+            assertTrue(cursor.moveToFirst())
+            assertEquals("A", cursor.getString(0))
+            assertEquals("B", cursor.getString(1))
+            assertTrue(cursor.moveToNext())
+            assertEquals("B", cursor.getString(0))
+            assertEquals("C", cursor.getString(1))
+        }
         migrated.close()
         helper.close()
+        assertArrayEquals(originalBytes, original.readBytes())
+        context.deleteDatabase(sourceName)
         context.deleteDatabase(TEST_DB)
     }
 

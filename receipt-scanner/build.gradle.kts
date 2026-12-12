@@ -35,6 +35,12 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+
+}
+
+androidComponents.onVariants { variant ->
+    variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("../core/src/recoveryTest/kotlin")
+    variant.androidTest?.sources?.assets?.addStaticSourceDirectory("../examples")
 }
 
 dependencies {

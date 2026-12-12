@@ -41,4 +41,4 @@ jobs:
           arch: x86_64
           script: >-
             ./gradlew :receipt-scanner:connectedDebugAndroidTest
-            -Pandroid.testInstrumentationRunnerArguments.class=com.pricetrace.receiptscanner.storage.ReceiptDatabaseMigrationTest,com.pricetrace.receiptscanner.storage.ProductBrandSidecarRoomTest,com.pricetrace.receiptscanner.storage.MultiCandidateAuthorityRoomTest
+            -Pandroid.testInstrumentationRunnerArguments.class=com.pricetrace.receiptscanner.storage.ReceiptDatabaseMigrationTest,com.pricetrace.receiptscanner.storage.ProductBrandSidecarRoomTest,com.pricetrace.receiptscanner.storage.MultiCandidateAuthorityRoomTest,com.pricetrace.receiptscanner.storage.ProjectionRecoveryRoomTest
