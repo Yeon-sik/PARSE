@@ -12,6 +12,24 @@ import org.junit.Test
 
 class NutritionCorrectionPolicyTest {
     @Test
+    fun contactLabelsDoNotBlockProductNames() {
+        val privacy = com.pricetrace.receiptscanner.correction.CorrectionPrivacy
+        assertTrue(!privacy.isSensitiveProductText("NUTELLA"))
+        assertTrue(privacy.isSensitiveProductText("TEL: 123"))
+        assertTrue(privacy.isSensitiveProductText("fax 123"))
+    }
+
+    @Test
+    fun manualSensitiveValuesAndPaymentEvidenceStayLocal() {
+        val document = document("식품", "영양정보", "열량 210 kcal", "카드 4111111111111111")
+        val draft = NutritionLabelParser().parse(document).copy(productName = "개인 test@example.invalid")
+        val request = NutritionCorrectionRequestFactory.create(draft, document)
+        assertTrue(request.targets.none { it.fieldPath == NutritionCorrectionFieldPaths.PRODUCT_NAME })
+        assertTrue(request.evidenceLines.none { it.id == "line-3" })
+        assertTrue(request.targets.any { it.fieldPath == NutritionField.CALORIES_KCAL.wireKey })
+    }
+
+    @Test
     fun acceptsEvidenceBoundCandidateAndAppliesItAsAnUnverifiedDraft() {
         val document = document(
             "튼튼 프로틴바",

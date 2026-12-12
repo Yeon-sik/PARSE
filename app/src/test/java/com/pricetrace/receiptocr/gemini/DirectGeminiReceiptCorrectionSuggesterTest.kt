@@ -1,5 +1,6 @@
 package com.pricetrace.receiptocr.gemini
 
+import com.pricetrace.receiptscanner.correction.ReceiptCorrectionEvidenceImage
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionEvidenceLine
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionFailureReason
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionOutcome
@@ -13,6 +14,39 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DirectGeminiReceiptCorrectionSuggesterTest {
+    @Test
+    fun mixedPaymentEvidenceAndUnlinkedImagesNeverReachHttp() = runTest {
+        val sent = mutableListOf<String>()
+        val suggester = DirectGeminiReceiptCorrectionSuggester(
+            apiKeyProvider = { TEST_API_KEY },
+            transport = GeminiHttpTransport { _, body ->
+                sent += body
+                GeminiHttpResponse(401, "no provider details")
+            },
+        )
+        val original = merchantRequest()
+        val validCrop = ReceiptCorrectionEvidenceImage("crop-1", "image/jpeg", byteArrayOf(1, 2, 3), listOf("ocr-merchant"))
+        val blocked = listOf(
+            original.copy(evidenceLines = listOf(original.evidenceLines.single().copy(text = "주소 가상로 1 회원번호 7777"))),
+            original.copy(evidenceLines = listOf(original.evidenceLines.single().copy(text = "가상마트 4111-1111-1111-1111"))),
+            original.copy(targets = listOf(original.targets.first().copy(currentValue = "승인번호 7777"))),
+            original.copy(evidenceImages = listOf(validCrop.copy(sourceLineIds = listOf("other")))),
+            original.copy(evidenceImages = List(9) { validCrop }),
+            request().copy(targets = listOf(request().targets.single().copy(fieldPath = "payment.card"))),
+        )
+        for (invalid in blocked) {
+            val result = suggester.suggest(invalid) as ReceiptCorrectionOutcome.Failure
+            assertEquals(ReceiptCorrectionFailureReason.NO_ELIGIBLE_EVIDENCE, result.reason)
+        }
+        assertTrue(sent.isEmpty())
+        suggester.suggest(original.copy(evidenceImages = listOf(validCrop)))
+        val body = sent.single()
+        assertTrue("010-1234-5678" in body)
+        assertTrue("123-45-67890" in body)
+        assertTrue("AQID" in body)
+        assertFalse(TEST_API_KEY in body)
+    }
+
     @Test
     fun `successful response maps candidates and keeps key out of JSON body`() = runTest {
         var capturedKey: String? = null

@@ -1,5 +1,6 @@
 package com.pricetrace.receiptocr.gemini
 
+import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionEvidenceImage
 import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionEvidenceLine
 import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionFailureReason
 import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionOutcome
@@ -13,6 +14,39 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DirectGeminiNutritionCorrectionSuggesterTest {
+    @Test
+    fun nutritionBlocksMixedAndUnrelatedEvidenceBeforeSending() = runTest {
+        val sent = mutableListOf<String>()
+        val client = DirectGeminiNutritionCorrectionSuggester(
+            apiKeyProvider = { TEST_API_KEY },
+            transport = GeminiHttpTransport { _, body ->
+                sent += body
+                GeminiHttpResponse(401, "")
+            },
+        )
+        val base = request()
+        val crop = NutritionCorrectionEvidenceImage("crop", "image/jpeg", byteArrayOf(1, 2, 3), listOf("line-calories"))
+        val line = base.evidenceLines.single()
+        val target = base.targets.single()
+        for (unsafe in listOf(
+            base.copy(evidenceLines = listOf(line.copy(text = "열량 210 kcal 승인 8888"))),
+            base.copy(targets = listOf(target.copy(currentValue = "010-1234-5678"))),
+            base.copy(targets = listOf(target.copy(fieldPath = "merchant.phone"))),
+            base.copy(evidenceImages = listOf(crop.copy(sourceLineIds = listOf("line-calories", "unrelated")))),
+            base.copy(evidenceLines = base.evidenceLines + line.copy(id = "unrelated")),
+        )) {
+            val outcome = client.suggest(unsafe) as NutritionCorrectionOutcome.Failure
+            assertEquals(NutritionCorrectionFailureReason.NO_ELIGIBLE_EVIDENCE, outcome.reason)
+        }
+        assertTrue(sent.isEmpty())
+        client.suggest(base.copy(evidenceImages = listOf(crop)))
+        val body = sent.single()
+        assertTrue("열량 210 kcal" in body)
+        assertTrue("AQID" in body)
+        assertTrue("\"store\":false" in body)
+        assertFalse(TEST_API_KEY in body)
+    }
+
     @Test
     fun successfulResponseMapsNutritionCandidateWithoutPuttingKeyInBody() = runTest {
         var capturedBody: String? = null

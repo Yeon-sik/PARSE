@@ -158,9 +158,11 @@ object ReceiptCorrectionRequestFactory {
         val allLines = ocrDocument.lines
         val knownLines = allLines
             .asSequence()
-            .filterNot { SensitiveReceiptEvidenceFilter.isSensitive(it.text) }
+            .filterNot { CorrectionPrivacy.isSensitiveProductText(it.text) }
             .associateBy { it.id }
         val merchantTargets = ReceiptMerchantFieldSemantics.FIELD_PATHS.map { fieldPath ->
+            val current = ReceiptMerchantFieldSemantics.currentValue(receipt, fieldPath)
+                ?.takeIf(ReceiptMerchantFieldSemantics::isPotentialEvidence)
             ReceiptCorrectionTarget(
                 lineItemId = MERCHANT_TARGET_ID,
                 description = null,
@@ -169,11 +171,11 @@ object ReceiptCorrectionRequestFactory {
                 netAmountMinor = null,
                 sourceLineIds = ReceiptMerchantFieldSemantics.sourceLineIds(
                     fieldPath = fieldPath,
-                    currentValue = ReceiptMerchantFieldSemantics.currentValue(receipt, fieldPath),
+                    currentValue = current,
                     lines = allLines,
                 ),
                 fieldPath = fieldPath,
-                currentValue = ReceiptMerchantFieldSemantics.currentValue(receipt, fieldPath),
+                currentValue = current,
             )
         }
         val lineTargets = receipt.lineItems
@@ -181,7 +183,7 @@ object ReceiptCorrectionRequestFactory {
             .filterNot { it.isUserEntered() }
             .filter { it.type == ReceiptLineType.PRODUCT }
             .filterNot { it.confidence == ConfidenceLevel.USER_VERIFIED }
-            .filterNot { item -> item.description?.let(SensitiveReceiptEvidenceFilter::isSensitive) == true }
+            .filterNot { item -> item.description?.let(CorrectionPrivacy::isSensitiveProductText) == true }
             .filter { item -> item.sourceLineReferences.any(knownLines::containsKey) }
             .sortedBy { item ->
                 when (item.confidence) {
@@ -226,25 +228,4 @@ object ReceiptCorrectionRequestFactory {
     }
 
     private const val MERCHANT_TARGET_ID = "merchant_identity"
-}
-
-private object SensitiveReceiptEvidenceFilter {
-    private val sensitiveLabel = Regex(
-        pattern = """(?:사업자\s*(?:등록)?\s*번호|대표자|주소|소재지|전화|TEL|FAX|카드\s*(?:번호|결제|승인)|승인\s*번호|거래\s*번호|영수증\s*번호|회원\s*(?:번호|ID|아이디)|고객\s*(?:번호|ID|아이디)|현금영수증|주민\s*(?:등록)?\s*번호|이메일|E-MAIL)""",
-        option = RegexOption.IGNORE_CASE,
-    )
-    private val businessNumber = Regex("""(?<!\d)\d{3}[- ]\d{2}[- ]\d{5}(?!\d)""")
-    private val phoneNumber = Regex("""(?<!\d)0\d{1,2}[- )]?\d{3,4}[- ]?\d{4}(?!\d)""")
-    private val email = Regex("""[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}""", RegexOption.IGNORE_CASE)
-    private val cardNumber = Regex("""(?<!\d)(?:[\d*]{4}[- *]){2,3}[\d*]{2,4}(?!\d)""")
-    private val koreanAddress = Regex(
-        """(?:특별시|광역시|특별자치시|특별자치도|[가-힣]{2,4}도)\s+[가-힣0-9]+(?:시|군|구)(?:\s+[가-힣0-9]+(?:구|읍|면|동))?\s+[가-힣0-9·.-]+(?:로|길)\s*\d+""",
-    )
-
-    fun isSensitive(text: String): Boolean = sensitiveLabel.containsMatchIn(text) ||
-        businessNumber.containsMatchIn(text) ||
-        phoneNumber.containsMatchIn(text) ||
-        email.containsMatchIn(text) ||
-        cardNumber.containsMatchIn(text) ||
-        koreanAddress.containsMatchIn(text)
 }
