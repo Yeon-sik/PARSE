@@ -37,7 +37,10 @@ class InformationDeliveryUiTest {
             NutritionHttpResponse(200, when {
                 request.url.endsWith("/auth/v1/user") -> "{\"id\":\"$userId\",\"email\":\"fixture@example.test\"}"
                 request.method == "POST" -> "{\"record_id\":\"${record.id}\",\"duplicate\":false,\"content_fingerprint\":\"${record.fingerprint}\"}"
-                else -> buildJsonArray { add(buildJsonObject { put("payload_text", record.canonical) }) }.toString()
+                else -> buildJsonArray { add(buildJsonObject {
+                    put("payload_text", record.canonical)
+                    put("content_fingerprint", record.fingerprint)
+                }) }.toString()
             })
         })
         val model = InformationArchiveViewModel(context.applicationContext as Application, directory, gateway)

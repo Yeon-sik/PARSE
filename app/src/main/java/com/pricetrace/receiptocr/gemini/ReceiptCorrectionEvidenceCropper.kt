@@ -5,19 +5,17 @@ import android.graphics.BitmapFactory
 import androidx.core.graphics.scale
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionEvidenceImage
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionRequest
-import com.pricetrace.receiptscanner.domain.BoundingBox
+import com.pricetrace.receiptscanner.correction.CorrectionRequestGuard
 import com.pricetrace.receiptscanner.domain.ReceiptPage
 import com.pricetrace.receiptscanner.ocr.OcrDocument
 import com.pricetrace.receiptscanner.storage.ReceiptFileStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 object ReceiptCorrectionEvidenceCropper {
-    private const val MAX_IMAGES = 8
+    private const val MAX_IMAGES = CorrectionRequestGuard.RECEIPT_IMAGES
     private const val MAX_WIDTH = 1_600
     private const val JPEG_QUALITY = 82
 
@@ -28,7 +26,10 @@ object ReceiptCorrectionEvidenceCropper {
         fileStore: ReceiptFileStore,
     ): ReceiptCorrectionRequest = withContext(Dispatchers.Default) {
         val pageMetadata = pages.associateBy { it.id }
-        val lines = ocrDocument.lines.associateBy { it.id }
+        val allLines = ocrDocument.lines
+        val lines = allLines.associateBy { it.id }
+        val pageLines = allLines.groupBy { it.pageId }
+        val evidence = request.evidenceLines.associate { it.id to it.text }
         val pageBitmaps = mutableMapOf<String, Bitmap>()
         try {
             val images = buildList {
@@ -45,8 +46,10 @@ object ReceiptCorrectionEvidenceCropper {
                                 BitmapFactory.decodeFile(fileStore.resolveStorageKey(page.storageKey).absolutePath)
                                     ?: return@sourceLine
                             }
-                            val crop = bitmap.cropWithPadding(requireNotNull(line.boundingBox))
-                                ?: return@sourceLine
+                            val box = isolatedEvidenceBounds(
+                                line, pageLines.getValue(line.pageId), evidence[line.id], bitmap.width, bitmap.height,
+                            ) ?: return@sourceLine
+                            val crop = Bitmap.createBitmap(bitmap, box.left, box.top, box.width, box.height)
                             val resized = crop.limitWidth(MAX_WIDTH)
                             val bytes = ByteArrayOutputStream().use { output ->
                                 resized.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)
@@ -71,16 +74,6 @@ object ReceiptCorrectionEvidenceCropper {
         } finally {
             pageBitmaps.values.forEach(Bitmap::recycle)
         }
-    }
-
-    private fun Bitmap.cropWithPadding(box: BoundingBox): Bitmap? {
-        val padding = max(16, ((box.bottom - box.top) * 0.45f).roundToInt())
-        val left = max(0, box.left - padding)
-        val top = max(0, box.top - padding)
-        val right = min(width, box.right + padding)
-        val bottom = min(height, box.bottom + padding)
-        if (right <= left || bottom <= top) return null
-        return Bitmap.createBitmap(this, left, top, right - left, bottom - top)
     }
 
     private fun Bitmap.limitWidth(maxWidth: Int): Bitmap {

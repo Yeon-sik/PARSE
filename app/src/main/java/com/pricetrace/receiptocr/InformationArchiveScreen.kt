@@ -71,7 +71,7 @@ fun InformationArchiveScreen(
                                 SelectionContainer { Text("SHA-256 ${source.sha256}", style = MaterialTheme.typography.bodySmall) }
                                 OutlinedButton(enabled = !model.busy, onClick = { model.linkedSourceId = source.id; model.pane = 1; model.ownerConfirmed = false }, modifier = Modifier.fillMaxWidth()) { Text("이 원문으로 구조화") }
                                 TextButton(enabled = !model.busy, onClick = { onExportSource(source) }) { Text("원본 파일 내보내기") }
-                                if (source.mediaType in listOf("image/jpeg", "image/png", "image/webp") && source.size <= 25L * 1024 * 1024 && onHealthSource != null) {
+                                if (source.mediaType in listOf("image/jpeg", "image/png", "image/webp") && source.size <= PrescriptionShareCache.MAX_PHOTO_BYTES && onHealthSource != null) {
                                     OutlinedButton(enabled = !model.busy, onClick = { onHealthSource(source) }, modifier = Modifier.fillMaxWidth().testTag("health_prescription_photo")) { Text("HealthTrace에서 처방 사진 확인") }
                                 }
                             }

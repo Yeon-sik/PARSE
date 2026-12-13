@@ -9,13 +9,12 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 object NutritionCorrectionPrompt {
-    const val VERSION = "gemini-nutrition-label-review.v1"
+    const val VERSION = "gemini-nutrition-label-review.v2"
 
     private val json = Json { prettyPrint = false }
 
     fun build(request: NutritionCorrectionRequest): String {
         val payload = buildJsonObject {
-            put("documentId", request.documentId)
             put("targets", buildJsonArray {
                 request.targets.forEach { target ->
                     add(

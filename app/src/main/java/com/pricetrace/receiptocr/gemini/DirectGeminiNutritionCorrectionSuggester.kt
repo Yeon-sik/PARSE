@@ -1,5 +1,6 @@
 package com.pricetrace.receiptocr.gemini
 
+import com.pricetrace.receiptscanner.correction.CorrectionRequestGuard
 import com.pricetrace.receiptscanner.correction.ReceiptCorrectionProvider
 import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionCandidate
 import com.pricetrace.receiptscanner.nutrition.NutritionCorrectionFailureReason
@@ -41,7 +42,7 @@ internal class DirectGeminiNutritionCorrectionSuggester(
     override suspend fun suggest(request: NutritionCorrectionRequest): NutritionCorrectionOutcome {
         val apiKey = apiKeyProvider()?.trim()?.takeIf(String::isNotEmpty)
             ?: return NutritionCorrectionOutcome.Failure(NutritionCorrectionFailureReason.NOT_CONFIGURED)
-        if (request.targets.isEmpty() || request.evidenceLines.isEmpty()) {
+        if (!CorrectionRequestGuard.allows(request)) {
             return NutritionCorrectionOutcome.Failure(NutritionCorrectionFailureReason.NO_ELIGIBLE_EVIDENCE)
         }
         return try {

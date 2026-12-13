@@ -1,0 +1,1203 @@
+{
+  "audit_date_kst": "2026-12-13",
+  "type": "후보 발굴 전용. 설계·실행·운영 변경 승인 없음",
+  "refs": {
+    "PARSE": {
+      "repository": "Yeon-sik/PARSE",
+      "branch": "main",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233"
+    },
+    "TERON": {
+      "repository": "Yeon-sik/TERON",
+      "branch": "main",
+      "head_sha": "3508d412bc4776e82693a3edf2284a61c4948dc9",
+      "consumer_test": "app/src/test/kotlin/com/yeonsik/fitnessapp/feature/information/InformationRecordContractTest.kt"
+    },
+    "LUCA": {
+      "scope": "공개본에서 내부 참조 제외"
+    },
+    "TALA": {
+      "scope": "공개본에서 내부 참조 제외"
+    },
+    "PRIC": {
+      "repository": "Yeon-sik/PRIC",
+      "branch": "main",
+      "head_sha": "6c74baf9b1f64ba7ba64ce07af88e03e3b40b19c",
+      "consumer_test": "src/domain/information-record.test.ts"
+    },
+    "PARSE-pr37": {
+      "repository": "Yeon-sik/PARSE",
+      "branch": "chore/ci-cost-soma-links",
+      "head_sha": "fe5fb080159c73c4da6aacd7ca6606ee94e27b4b",
+      "scope": "open PR 37"
+    },
+    "COORDINATION": {
+      "scope": "공개본에서 내부 참조 제외"
+    }
+  },
+  "verification": {
+    "git_blob_comparison": {
+      "PARSE": {
+        "ref": "81c017f971fd3427d57a13c1c65be656570bb233",
+        "md": "01c2e83e33ee4fece9f81e7014f8539140516c27",
+        "cases.json": "eddbf937130dd4e388ab01c2bda85d16b858d8c9",
+        "raw-cases.json": "4dad4df72e57a4ad00423b5825e452342a2dc361"
+      },
+      "TERON": {
+        "ref": "3508d412bc4776e82693a3edf2284a61c4948dc9",
+        "md": "01c2e83e33ee4fece9f81e7014f8539140516c27",
+        "cases.json": "eddbf937130dd4e388ab01c2bda85d16b858d8c9",
+        "raw-cases.json": "4dad4df72e57a4ad00423b5825e452342a2dc361"
+      },
+      "PRIC": {
+        "ref": "6c74baf9b1f64ba7ba64ce07af88e03e3b40b19c",
+        "md": "01c2e83e33ee4fece9f81e7014f8539140516c27",
+        "cases.json": "eddbf937130dd4e388ab01c2bda85d16b858d8c9",
+        "raw-cases.json": "4dad4df72e57a4ad00423b5825e452342a2dc361"
+      }
+    },
+    "normalized_mirrors_equal": true,
+    "comparison_method": "동일 Git blob 또는 BOM 제거·CRLF 통일·끝 공백 정리 후 내용 일치",
+    "fixtures": {
+      "structured": {
+        "accepted": 4,
+        "rejected": 25
+      },
+      "raw": {
+        "accepted": 4,
+        "rejected": 16
+      }
+    },
+    "ci": [
+      {
+        "head_prefix": "81c017f",
+        "name": "Validate and publish project docs",
+        "conclusion": "success",
+        "run_id": 48773978351
+      },
+      {
+        "head_prefix": "81c017f",
+        "name": "JVM CI",
+        "conclusion": "success",
+        "run_id": 48773978357
+      },
+      {
+        "head_prefix": "de7e51c",
+        "name": "Validate and publish project docs",
+        "conclusion": "success",
+        "run_id": 48773067017
+      },
+      {
+        "head_prefix": "de7e51c",
+        "name": "JVM CI",
+        "conclusion": "success",
+        "run_id": 48773066998
+      },
+      {
+        "head_prefix": "de7e51c",
+        "name": "Receipt store migration",
+        "conclusion": "success",
+        "run_id": 48773067016
+      },
+      {
+        "head_prefix": "fe5fb08",
+        "name": "JVM CI",
+        "conclusion": "success",
+        "run_id": 48780733939
+      }
+    ],
+    "limits": "원격 Git과 CI 기록 및 정적 소스 대조. 로컬 빌드·수신기 테스트·실기기·운영 DB·실제 AI 호출 미실행."
+  },
+  "tasks": [
+    {
+      "id": "PARSE-01",
+      "title": "release에 개인 설정이 들어가는 경로 분리",
+      "priority": "P0",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "release.secret-boundary",
+      "alignment": "LATO 참고 · PARSE 독립",
+      "classification": "중복 예상",
+      "implementation": "개인용 자동 주입 구현. defaultConfig에서 Gemini 키·영양 계정과 dotEnv 전체를 BuildConfig로 만들고 기본 키·비밀번호를 실제로 참조한다. 릴리스 축소 설정은 있다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "app/build.gradle.kts",
+          "lines": "223-243",
+          "blob_sha": "35af2ef7f233f555caf012725a813514924c3024",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/build.gradle.kts#L223-L243"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/ReceiptScreens.kt",
+          "lines": "2200",
+          "blob_sha": "7b6f6ecc887320ad9df7df6645f5c784b14cffdb",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/ReceiptScreens.kt#L2200"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/gemini/EncryptedGeminiApiKeyStore.kt",
+          "lines": null,
+          "blob_sha": "c4d47f071f716d763807ad934d17e5d8d2e4ae1e",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/gemini/EncryptedGeminiApiKeyStore.kt"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/security/EncryptedStringStore.kt",
+          "lines": null,
+          "blob_sha": "0494253faa4d48c512785a0b98297533a48363ce",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/security/EncryptedStringStore.kt"
+        },
+        {
+          "path": "docs/Decisions.md",
+          "lines": null,
+          "blob_sha": "794c6593fe918bd3a1aba955621346c8fc590d78",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/Decisions.md"
+        }
+      ],
+      "problem": "어떤 개인 설정이 최종 산출물에 남는지 보증이 없다. 실제 APK 노출 여부는 미확인.",
+      "consumers": "PARSE Android 우선. 개인판과 상용판을 구분하는 통합 관제 제품은 정책만 재사용 가능.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "현 단계 제외",
+        "템플릿": "우선",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "공개 설정 허용 목록과 합성 비밀값 검사 절차를 템플릿화한다. 앱별 저장 키와 로그인은 유지한다.",
+      "prerequisites": "개인판과 배포판 대상 정의, 공개 가능 설정 구분. 기존 Keystore와 설치 식별자 보존.",
+      "benefit": "외부 배포 때 개인 계정 혼입을 자동 차단한다.",
+      "risks": "계정 노출, 개인판 자동 로그인 중단, 키 손실.",
+      "acceptance": "가짜 키·비밀번호·임의 환경 변수로 비공개 시험 빌드. 배포용 생성 소스·APK·로그에서 표식 0건, 공개 설정만으로 기동, 기존 개인판 세션 유지 확인.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-02",
+      "title": "Gemini 전송 고지와 요청 본문 일치 검증",
+      "priority": "P0",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "ai.egress.receipt",
+      "alignment": "CTX와 경계만 공유",
+      "classification": "고유+중복 예상",
+      "implementation": "개인정보 문서는 판매처 제외로 적었으나 화면과 요청은 판매처 5필드 및 상품 최대 7행을 포함한다. OCR 근거와 선택 crop을 직접 전송하는 경로가 있다. store=false 설정도 확인했다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "docs/PRIVACY_BOUNDARIES.md",
+          "lines": "26-29",
+          "blob_sha": "0b6b9b80ec22754f988f1eebe899658012c914b0",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/PRIVACY_BOUNDARIES.md#L26-L29"
+        },
+        {
+          "path": "docs/GEMINI_CORRECTION_SETUP.md",
+          "lines": "73-84",
+          "blob_sha": "55a298d02a689401c8af68deae6c51c95f402715",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/GEMINI_CORRECTION_SETUP.md#L73-L84"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/ReceiptScreens.kt",
+          "lines": "3888-3890",
+          "blob_sha": "7b6f6ecc887320ad9df7df6645f5c784b14cffdb",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/ReceiptScreens.kt#L3888-L3890"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionModels.kt",
+          "lines": "155-224",
+          "blob_sha": "71ca2fee9cb75f843ae5cb5c4b4eeb22af327b43",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionModels.kt#L155-L224"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptMerchantFieldSemantics.kt",
+          "lines": "14-20",
+          "blob_sha": "da02b8481af785ab0c69e163ddd72770f566817b",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptMerchantFieldSemantics.kt#L14-L20"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPrompt.kt",
+          "lines": "26-42",
+          "blob_sha": "323cbe7c506876c617200edcdf345c72604133d2",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPrompt.kt#L26-L42"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/ReceiptAppViewModel.kt",
+          "lines": "3932-3970",
+          "blob_sha": "752426fce0a413fdcc2ac77320c5007828176603",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/ReceiptAppViewModel.kt#L3932-L3970"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/gemini/GeminiInteractionsProtocol.kt",
+          "lines": "37-76",
+          "blob_sha": "65d4dd2e60f2e8223d47bad714c9aaeed8b5397b",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/gemini/GeminiInteractionsProtocol.kt#L37-L76"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/gemini/DirectGeminiReceiptCorrectionSuggester.kt",
+          "lines": "53-60",
+          "blob_sha": "12fadc4c10f699862bf862c48b61462942c2a115",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/gemini/DirectGeminiReceiptCorrectionSuggester.kt#L53-L60"
+        },
+        {
+          "path": "receipt-scanner/src/test/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicyTest.kt",
+          "lines": null,
+          "blob_sha": "8642aa18935fb492315b7e8fe077e8e1980a2bb1",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/test/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicyTest.kt"
+        }
+      ],
+      "problem": "서로 다른 전송 명세가 검토·배포 판단을 왜곡한다. 화면에는 전송 고지가 있다.",
+      "consumers": "영수증·영양 라벨 두 경로. 외부 컨텍스트 소비자는 미확인.",
+      "comparison": {
+        "문서·패턴": "우선",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "조건부",
+        "제품 유지": "병행"
+      },
+      "recommendation": "현재 요청 필드·이미지·제외 항목을 한 표로 대조한다. 기존 허용 범위 확정 후 문서와 직렬화 테스트를 연결한다. 공용 모델 서버는 별도 결정이다.",
+      "prerequisites": "문서와 화면 중 어떤 정책을 유지할지 소유자 결정. 결정 전 전송 확대 금지.",
+      "benefit": "민감 필드의 의도하지 않은 추가와 설명 불일치를 검출한다.",
+      "risks": "주소·연락처와 주변 crop 노출, 근거 손실, 모델의 잘못된 자동 확정.",
+      "acceptance": "가짜 판매처·카드·회원번호가 섞인 합성 OCR로 모의 전송을 캡처한다. 승인 필드만 허용하고 텍스트·이미지·로그 금지 표식 0건, 미요청 시 호출 0건, 후보 적용 전 확정 0건을 검증한다.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-03",
+      "title": "증빙·수정 이력의 소유자 및 마이그레이션 대조",
+      "priority": "P0",
+      "assignee": "Astra",
+      "difficulty": "상",
+      "dedupe_key": "backend.evidence.owner",
+      "alignment": "BE 하위 증거 · 별도 PoC 금지",
+      "classification": "고유+계약",
+      "implementation": "증빙·바인딩·검증 이벤트와 revision·edit event, 소유자 정책 및 후속 보정 SQL이 있다. TERON private link용 SQL도 별도 디렉터리에 있다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "infra/evidence-supabase/migrations/20260912_evidence_store.sql",
+          "lines": null,
+          "blob_sha": "bf434b170e5dcec594a6970648137f4d0184a5cd",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/infra/evidence-supabase/migrations/20260912_evidence_store.sql"
+        },
+        {
+          "path": "infra/evidence-supabase/migrations/20260912_evidence_store_followup.sql",
+          "lines": null,
+          "blob_sha": "01c87917b0351adf476bafe9bfcc9f437b337a55",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/infra/evidence-supabase/migrations/20260912_evidence_store_followup.sql"
+        },
+        {
+          "path": "infra/evidence-supabase/migrations/20260916_canonical_revision_store.sql",
+          "lines": null,
+          "blob_sha": "78cd287024c29e3d1ea2b2066f786112265f2090",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/infra/evidence-supabase/migrations/20260916_canonical_revision_store.sql"
+        },
+        {
+          "path": "infra/evidence-supabase/migrations/20261003_fix_canonical_revision_owner_rls.sql",
+          "lines": null,
+          "blob_sha": "5a663893a6d320d3381a971ce0692c5115a351d9",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/infra/evidence-supabase/migrations/20261003_fix_canonical_revision_owner_rls.sql"
+        },
+        {
+          "path": "infra/evidence-supabase/tests/canonical_revision_rls_smoke.sql",
+          "lines": null,
+          "blob_sha": "6401660f3a18ca83cfa54507c856a0840e1c44f9",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/infra/evidence-supabase/tests/canonical_revision_rls_smoke.sql"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/EvidenceArchive.kt",
+          "lines": "95-161",
+          "blob_sha": "6573cf590d9b20dcff6633d41e18462ea096fe9c",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/EvidenceArchive.kt#L95-L161"
+        },
+        {
+          "path": "integrations/fitness/supabase/migrations/20261013100505_private_ocr_purchase_nutrition_link.sql",
+          "lines": null,
+          "blob_sha": "a52b87edd5bb27fea0e0e4ec852c9ce63e522e80",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/integrations/fitness/supabase/migrations/20261013100505_private_ocr_purchase_nutrition_link.sql"
+        }
+      ],
+      "problem": "같은 날짜 접두어의 초기·후속 파일 및 다른 제품 대상 SQL을 경로만 보고 재적용하면 안 된다. 운영 반영 순서는 미확인이다.",
+      "consumers": "PARSE 증빙과 BE 담당. TERON은 링크 계약 상대이며 증빙 저장소 소비자로 가정하지 않는다.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "우선",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "조건부",
+        "제품 유지": "병행"
+      },
+      "recommendation": "BE 대장에 경로·내용 해시·논리 DB·소유자·부모 참조·정책을 붙인다. 기존 SQL은 제품에 유지한다.",
+      "prerequisites": "BE 환경 목록과 승인된 이력 자료. 격리 시험은 별도 승인 후 수행.",
+      "benefit": "공동 백엔드 결정 전에 SQL 재실행과 타인 원본 연결 위험을 식별한다.",
+      "risks": "계정 간 증빙 연결, 민감 원본 노출, 불변 이력 파손.",
+      "acceptance": "4개 증빙 SQL과 연동 SQL을 환경별로 적용·불일치·미확인으로 구분한다. 승인된 격리 DB에서 A 본인 성공, B·익명·다른 부모·수정된 지문 거부를 smoke와 대조한다. 운영 실행 0건.",
+      "related_refs": [
+        "COORDINATION",
+        "TERON"
+      ]
+    },
+    {
+      "id": "PARSE-04",
+      "title": "이슈 #35의 잔여 호환성 판정",
+      "priority": "P0",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "parse.fork-reconciliation",
+      "alignment": "PARSE #35 · #34/#36 재구현 금지",
+      "classification": "고유",
+      "implementation": "브랜드 V2와 문서별 후보 권한은 main에 통합됐다. 구 브랜치 4개의 이력·트리·테스트 선언 대조는 본문 참조.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptocr/pricetrace/PriceTraceBrandClient.kt",
+          "lines": null,
+          "blob_sha": "d3e1f7a3d902b7f8b92d2aeef2bcd44120777e10",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptocr/pricetrace/PriceTraceBrandClient.kt"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/ProductBrandResolution.kt",
+          "lines": null,
+          "blob_sha": "f87cefe375e3ce3a42dcea5dc67fe45a4e4ee3c5",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/ProductBrandResolution.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptocr/pricetrace/CandidateAuthorityPreservationTest.kt",
+          "lines": null,
+          "blob_sha": "5dcb5e10234f973545b6a8f77b4c6eda109d28fd",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptocr/pricetrace/CandidateAuthorityPreservationTest.kt"
+        },
+        {
+          "path": "receipt-scanner/src/androidTest/java/com/pricetrace/receiptscanner/storage/MultiCandidateAuthorityRoomTest.kt",
+          "lines": null,
+          "blob_sha": "d6a607de962e6942335f48153fe1cd4e4711092f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/androidTest/java/com/pricetrace/receiptscanner/storage/MultiCandidateAuthorityRoomTest.kt"
+        },
+        {
+          "path": "desktop-app/src/test/kotlin/com/yeonsik/ingestion/desktop/MultiCandidateAuthorityPersistenceTest.kt",
+          "lines": null,
+          "blob_sha": "2e8195afef696f4d19480c4fd642f1ec72a17cc1",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/test/kotlin/com/yeonsik/ingestion/desktop/MultiCandidateAuthorityPersistenceTest.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/ingestion/RestaurantBranchSourceTest.kt",
+          "lines": null,
+          "blob_sha": "6d446c92cde237028208a26c5bc9d266a6eb6d59",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/ingestion/RestaurantBranchSourceTest.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/ingestion/YeonsikOcrV5Test.kt",
+          "lines": null,
+          "blob_sha": "dd722cc2ab9d1931f43f7c93a865277167a9d552",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/ingestion/YeonsikOcrV5Test.kt"
+        }
+      ],
+      "problem": "이력 차이를 미구현으로 오인하면 기존 구매·식당 기능과 권한 수정이 되돌아갈 수 있다.",
+      "consumers": "PARSE Android·Windows, PRIC·LUCA·TERON 경계.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "우선"
+      },
+      "recommendation": "과거 커밋별로 현재 코드·테스트·누락 여부만 대응시킨다. 의미상 누락이 입증된 경우에만 별도 수정 후보를 만든다.",
+      "prerequisites": "#35 잔여 체크리스트, PRIC V2와 구매 기준 자료. 설치 검증은 별도 시험 기기·보존 계획 필요.",
+      "benefit": "중복 병합을 막고 기존 증빙과 후보 키를 보호한다.",
+      "risks": "문서 간 승인 혼선, 지점 오연결, 앱 ID·서명·설치 자료 손실.",
+      "acceptance": "4개 분기별 차이 판정표, 지점·옵션·영양·후보 A/B의 승인/수정/재시작 회귀 통과. 구 버전에서 시험 업그레이드 전후 DB 행·파일 해시·서명 대조, UI와 저장소 링크 점검. 실제 로그인 증거는 별도 표시.",
+      "related_refs": [
+        "PRIC",
+        "TERON",
+        "LUCA"
+      ]
+    },
+    {
+      "id": "PARSE-05",
+      "title": "5개 저장소의 v1 계약 적합성 결과 통합",
+      "priority": "P1",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "information-record.v1.conformance",
+      "alignment": "통합 계약 목록 · GH는 결과만 참조",
+      "classification": "계약+도구 후보",
+      "implementation": "기준 문서·두 벡터 파일·미러 검사기가 있고 4개 수신 테스트가 모두 이를 참조한다. 최신 내용 비교 통과. 각 파서 실행 결과는 별도다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "contracts/information-record.v1.md",
+          "lines": null,
+          "blob_sha": "01c2e83e33ee4fece9f81e7014f8539140516c27",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/contracts/information-record.v1.md"
+        },
+        {
+          "path": "contracts/information-record.v1.cases.json",
+          "lines": null,
+          "blob_sha": "eddbf937130dd4e388ab01c2bda85d16b858d8c9",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/contracts/information-record.v1.cases.json"
+        },
+        {
+          "path": "contracts/information-record.v1.raw-cases.json",
+          "lines": null,
+          "blob_sha": "4dad4df72e57a4ad00423b5825e452342a2dc361",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/contracts/information-record.v1.raw-cases.json"
+        },
+        {
+          "path": "scripts/verify-information-contract-mirrors.mjs",
+          "lines": null,
+          "blob_sha": "2d23ae3cb56752b4ded95d7ab9da518fb4410c9e",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/scripts/verify-information-contract-mirrors.mjs"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationRecord.kt",
+          "lines": "26-46",
+          "blob_sha": "3c8e303d6af929b9c826b98b5fc3cf4f347bb27f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationRecord.kt#L26-L46"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/information/InformationRecordTest.kt",
+          "lines": null,
+          "blob_sha": "3a673f34054ce9caeb83dea2212b3df90865e122",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/information/InformationRecordTest.kt"
+        }
+      ],
+      "problem": "내용 일치만 확인하면 Kotlin·TypeScript·Dart의 숫자 정밀도와 중복 키 처리 차이를 놓친다.",
+      "consumers": "PARSE, TERON, LUCA, PRIC, TALA 모두 확인.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "우선",
+        "템플릿": "병행",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "현 단계 제외"
+      },
+      "recommendation": "기존 계약·벡터를 그대로 공유하고 제품별 판정 결과만 모은다. 여러 CI에서 같은 실행기가 필요해질 때 얇은 독립 검사 도구를 검토한다.",
+      "prerequisites": "5개 SHA를 고정하고 각 CI가 비공개 소스를 옮기지 않고 사례별 결과를 낼 수 있어야 한다.",
+      "benefit": "계약 변경 시 어느 수신기가 깨지는지 식별한다.",
+      "risks": "오래된 미러, 숫자 손실, 저장소 간 과도한 읽기 권한.",
+      "acceptance": "각 구현의 29개 구조화 및 20개 원문 사례 결과와 미실행을 분리해 기록한다. 예상 불일치 0건, 의도적 한 건 변경은 실패, CRLF·파일 끝 개행 차이는 통과한다.",
+      "related_refs": [
+        "TERON",
+        "LUCA",
+        "TALA",
+        "PRIC",
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-06",
+      "title": "승인된 문서의 부분 성공·복구 규칙 검증",
+      "priority": "P1",
+      "assignee": "Astra",
+      "difficulty": "최상",
+      "dedupe_key": "parse.projection-recovery",
+      "alignment": "SYNC에 장애 사례 제공 · PARSE 전용",
+      "classification": "고유+계약",
+      "implementation": "기존 planner·orchestrator에 의존 순서와 선택 재시도, 지문·원격 ID·승인 상태 저장이 있다. 일반 검토함 전송은 별도 journal과 재조회 경로다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/CanonicalProjectionPlanner.kt",
+          "lines": "12-28",
+          "blob_sha": "786bf45f94af6fc20404a844ddf4aa65d4557704",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/CanonicalProjectionPlanner.kt#L12-L28"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionOrchestrator.kt",
+          "lines": "901-932",
+          "blob_sha": "cdc69a43f5ccc733ec0330396af01ccd57322485",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionOrchestrator.kt#L901-L932"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionOrchestrator.kt",
+          "lines": "1584-1625",
+          "blob_sha": "cdc69a43f5ccc733ec0330396af01ccd57322485",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionOrchestrator.kt#L1584-L1625"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionModels.kt",
+          "lines": "1268-1299",
+          "blob_sha": "8b278a09dde6d6be987a0bad8fd693542260c72f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionModels.kt#L1268-L1299"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt",
+          "lines": "71-95",
+          "blob_sha": "1408297f57f942c846e31f0cde506bf681d5ad26",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt#L71-L95"
+        },
+        {
+          "path": "desktop-app/src/test/kotlin/com/yeonsik/ingestion/desktop/DesktopProjectionCompletionPersistenceTest.kt",
+          "lines": null,
+          "blob_sha": "c0e14585f191162d72e189d2c0a9bf57155565cf",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/test/kotlin/com/yeonsik/ingestion/desktop/DesktopProjectionCompletionPersistenceTest.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/ingestion/CanonicalDeliveryRoutingTest.kt",
+          "lines": null,
+          "blob_sha": "1bbfed1dbf8e59aae22a8954ac734e15c77b0ce0",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/ingestion/CanonicalDeliveryRoutingTest.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/ingestion/OwnerConfirmedPurchaseRecoveryTest.kt",
+          "lines": null,
+          "blob_sha": "162da82429c6ac74da94969ab265e42013d8f358",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/ingestion/OwnerConfirmedPurchaseRecoveryTest.kt"
+        }
+      ],
+      "problem": "원격 성공 직후 종료, 일부 후보 수정, 계정 변경이 겹칠 때 재전송 범위를 추적하기 어렵다.",
+      "consumers": "Android·Windows가 core를 공유한다. PRIC·LUCA·TERON은 전용 경로의 상대, TALA는 별도 검토함 경로다.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "우선",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "우선 원래 core 안에서 상태 전이표와 플랫폼 공통 장애 시나리오를 만든다. 독립 엔진은 동일한 승인·복구 의미가 필요한 두 번째 제품이 확인될 때 검토한다.",
+      "prerequisites": "04의 권한 기준, 07의 계정 경계, 가짜 저장소와 가짜 수신기. 실서버 불필요.",
+      "benefit": "재시도 회귀와 중복 결제 기록·식사 생성을 줄인다.",
+      "risks": "승인 우회, 중복 반영, 다른 사용자 전송, 이미 성공한 단계 무효화.",
+      "acceptance": "동일 문서 재시도, 응답 유실, 로컬 저장 직전 종료, A 유지/B 수정, 계정 전환, 종속 단계 실패를 양쪽 저장소에서 재생한다. 승인 없는 쓰기 0건, 논리 효과 1회, 성공한 무관 단계 유지, 불확실하면 재확인 상태를 검증한다.",
+      "related_refs": [
+        "PRIC",
+        "TERON",
+        "LUCA",
+        "TALA",
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-07",
+      "title": "수신 계정과 재인증 경계 테스트",
+      "priority": "P1",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "identity.destination-binding",
+      "alignment": "ID 하위 조사 · 계정 통합 제외",
+      "classification": "중복 예상",
+      "implementation": "owner별 연결, origin·userId·fingerprint 재검사, 401 갱신과 사용자 검증이 있다. Android 암호화 저장과 데스크톱 런타임 설정 경로가 다르다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationConnectionAdapters.kt",
+          "lines": null,
+          "blob_sha": "83e58fd2198831e1fe4d6d8e25bab2aca482b1a9",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationConnectionAdapters.kt"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt",
+          "lines": "98-136",
+          "blob_sha": "1408297f57f942c846e31f0cde506bf681d5ad26",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt#L98-L136"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationConnections.kt",
+          "lines": null,
+          "blob_sha": "60dab2fd43156e502c2cfba8cb11b1d044d34b04",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationConnections.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopCredentialStores.kt",
+          "lines": null,
+          "blob_sha": "168579fefa0ee994fe9e7c620f7822627c603430",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopCredentialStores.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopRuntimeConfig.kt",
+          "lines": null,
+          "blob_sha": "1fe50b23c678d5b669a02e1232cb72a942c94b5d",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopRuntimeConfig.kt"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/security/EncryptedStringStore.kt",
+          "lines": null,
+          "blob_sha": "0494253faa4d48c512785a0b98297533a48363ce",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/security/EncryptedStringStore.kt"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/information/InformationDeliveryTest.kt",
+          "lines": null,
+          "blob_sha": "a9e2dd6fe34bc839ef4ee150d83aa0cfe40a8989",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/information/InformationDeliveryTest.kt"
+        }
+      ],
+      "problem": "제품별 세션을 동일인으로 간주하거나 갱신 중 다른 계정으로 저장할 위험이 있다.",
+      "consumers": "4개 소유자별 연결과 Evidence 인증. ID 담당이 테스트 자료를 재사용 가능하다.",
+      "comparison": {
+        "문서·패턴": "우선",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "현 단계 제외"
+      },
+      "recommendation": "연결·로그아웃·토큰 갱신 실패 표를 ID에 제공한다. 인증 SDK와 단일 계정 매핑은 ID 결정에 맡긴다.",
+      "prerequisites": "프로젝트·사용자·로컬 프로필 식별자의 의미 구분. 합성 계정 A/B.",
+      "benefit": "계정 전환 중 잘못된 수신함으로 가는 경로를 차단한다.",
+      "risks": "토큰 재사용, 자격증명 로그, 로그아웃 후 미전송 기록 소실.",
+      "acceptance": "요청 준비 후 계정 변경, 토큰 갱신 중 로그아웃, 서버 교체, 다른 사용자 토큰 응답을 주입한다. 다른 계정에 쓰기 0건, 재확인 유도, 원본 유지, 로그 내 토큰 0건.",
+      "related_refs": [
+        "COORDINATION",
+        "PRIC",
+        "TERON",
+        "LUCA",
+        "TALA"
+      ]
+    },
+    {
+      "id": "PARSE-08",
+      "title": "검사 누락과 로컬 초기화 덮어쓰기 방지",
+      "priority": "P1",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "ci.android-scanner",
+      "alignment": "PR #37과 범위 분리",
+      "classification": "중복 예상",
+      "implementation": "JVM CI는 core·app·desktop을 실행한다. Room PR 검사는 세 클래스만 지정한다. prepare-ci-env.py는 루트 .env에 쓴다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "lines": null,
+          "blob_sha": "15d349ad5d87b8481784cb5ac5cb714f16013382",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/.github/workflows/ci.yml"
+        },
+        {
+          "path": ".github/workflows/receipt-store.yml",
+          "lines": null,
+          "blob_sha": "b13d0bcd07f5f354469342534ff3a1a7f9140716",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/.github/workflows/receipt-store.yml"
+        },
+        {
+          "path": ".github/prepare-ci-env.py",
+          "lines": null,
+          "blob_sha": "f430a7ad0e6c3c33886d221946e4f6a7240292f4",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/.github/prepare-ci-env.py"
+        },
+        {
+          "path": "receipt-scanner/build.gradle.kts",
+          "lines": null,
+          "blob_sha": "b91dd224172ca5b20e6a0c6a535d2dd1e01b3a84",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/build.gradle.kts"
+        },
+        {
+          "path": "receipt-scanner/src/test/java/com/pricetrace/receiptscanner/parser/GenericReceiptParserTest.kt",
+          "lines": null,
+          "blob_sha": "fb8765fbaa25d404e86d93bc802ba98cc1aa9867",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/test/java/com/pricetrace/receiptscanner/parser/GenericReceiptParserTest.kt"
+        },
+        {
+          "path": "receipt-scanner/src/test/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicyTest.kt",
+          "lines": null,
+          "blob_sha": "8642aa18935fb492315b7e8fe077e8e1980a2bb1",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/test/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicyTest.kt"
+        }
+      ],
+      "problem": "scanner JVM 테스트의 독립 실행이 빠졌다. 로컬에서 CI 준비 스크립트를 그대로 쓰면 개인 설정을 덮어쓸 수 있다.",
+      "consumers": "PARSE 우선. Kotlin·Android 앱에서 격리 초기화 패턴 재사용 가능.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "현 단계 제외",
+        "템플릿": "우선",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "기존 workflow에 맞춘 모듈 검사표와 임시 작업공간 예시를 공유한다. PR #37의 실행 조건·중복 취소는 재작성하지 않는다.",
+      "prerequisites": "기존 PR 결과 확인, 비밀값 없는 샘플, CI 비용 및 필수 검사 정책.",
+      "benefit": "파서·개인정보 회귀를 검출하고 초기화 시 개발자 설정을 보존한다.",
+      "risks": "개인 설정 소실, 조건부 검사 누락, 에뮬레이터 비용 증가.",
+      "acceptance": "폐기 가능한 복사본에서 기존 .env 표식 보존과 빈 환경 초기화를 모두 확인한다. :receipt-scanner:testDebugUnitTest 실패가 CI 실패로 이어지고 기존 3개 JVM 및 Room 검사가 유지되는지 확인한다.",
+      "related_refs": [
+        "PARSE-pr37"
+      ]
+    },
+    {
+      "id": "PARSE-09",
+      "title": "원문·수정 이력·전송 상태 복원 설계",
+      "priority": "P1",
+      "assignee": "Astra",
+      "difficulty": "상",
+      "dedupe_key": "parse.recovery.manifest",
+      "alignment": "SYNC 장애 규칙 참조 · 제품 간 동기화 제외",
+      "classification": "고유+계약",
+      "implementation": "Room v14와 앱 파일, desktop 세션, 보관함, .yeonsik 해시 검사가 각각 존재한다. 앱의 전체 상태를 일관되게 백업하고 복구하는 경로는 확인되지 않았다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptDatabase.kt",
+          "lines": "10-22",
+          "blob_sha": "92b869d1b0ab303e0211adcdf36f43cc44f9f81d",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptDatabase.kt#L10-L22"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptEntities.kt",
+          "lines": null,
+          "blob_sha": "2381679dabc33345c01533077b4abc4d93cbae3f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptEntities.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/IngestionEntities.kt",
+          "lines": null,
+          "blob_sha": "9976347a0212fb5177b6d5e8b7982e78a2359220",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/IngestionEntities.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptFileStore.kt",
+          "lines": null,
+          "blob_sha": "1416afc0cd6dd473bce05cae1a9afca9eed8767f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/storage/ReceiptFileStore.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopSessionStore.kt",
+          "lines": null,
+          "blob_sha": "aea58c7c2598fcde015e08c2cd84ea5ec4c67c10",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopSessionStore.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopInformationStore.kt",
+          "lines": null,
+          "blob_sha": "dab64efa023913c70dcfca0f9dd04acb58978c73",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopInformationStore.kt"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/YeonsikBundle.kt",
+          "lines": "52-69",
+          "blob_sha": "db0db3a9703c2b82291871b19368d804d387ffce",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/YeonsikBundle.kt#L52-L69"
+        },
+        {
+          "path": "receipt-scanner/src/androidTest/java/com/pricetrace/receiptscanner/storage/ReceiptDatabaseMigrationTest.kt",
+          "lines": null,
+          "blob_sha": "59226a58337cef244ddb571647725a4d50998077",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/androidTest/java/com/pricetrace/receiptscanner/storage/ReceiptDatabaseMigrationTest.kt"
+        },
+        {
+          "path": "app/src/main/AndroidManifest.xml",
+          "lines": "7",
+          "blob_sha": "32ba7913bffc403bb7e77a576b55421673017412",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/AndroidManifest.xml#L7"
+        }
+      ],
+      "problem": "단일 문서 내보내기만으로 원본·승인·전송 영수증 전체의 시점 일치를 보장할 수 없다.",
+      "consumers": "PARSE 양 플랫폼 우선. 타 제품은 복원 점검표만 후보.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "우선"
+      },
+      "recommendation": "제품 안에서 읽기 전용 복구 목록과 모의 복원 절차를 먼저 설계한다. 실제 백업 형식이나 클라우드 서비스 채택은 보류한다.",
+      "prerequisites": "보관 범위·암호화 키 복구·계정 재확인 결정, 06의 불확실한 쓰기 정의.",
+      "benefit": "기기 교체와 장애에서 원본 누락·이중 제출을 발견한다.",
+      "risks": "건강 사진 유출, 토큰 동봉, 다른 계정에서 재전송, 정상 상태 덮어쓰기.",
+      "acceptance": "합성 Room 구버전·v14와 desktop 세션을 별도 빈 위치에 복원한다. 해시·행 수·수정 순서·승인 지문 대조, 손상·중복·잘린 파일 거부, 자격증명·자동 전송 0건, 원본 불변을 증명한다.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-10",
+      "title": "처방 공유 임시본의 수명 검증",
+      "priority": "P1",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "handoff.private-cache",
+      "alignment": "TALA 수신 경계 · LATO와 구별",
+      "classification": "고유+중복 예상",
+      "implementation": "명시적 수신 패키지와 읽기 URI 권한을 쓴다. 캐시 파일을 쓴 뒤 사진 25 MiB·JSON 1 MiB를 확인한다. 해당 함수에서 실패·기간 만료 시 정리를 확인하지 못했다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/InformationArchiveActivity.kt",
+          "lines": "45-68",
+          "blob_sha": "e6b4a5d47b2113ff8cfcdac3ee82e694a6faab13",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/InformationArchiveActivity.kt#L45-L68"
+        },
+        {
+          "path": "app/src/main/res/xml/file_paths.xml",
+          "lines": null,
+          "blob_sha": "4f161b2e4c696586a6e1ff7046b49a1558bdcbb9",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/res/xml/file_paths.xml"
+        },
+        {
+          "path": "app/src/main/AndroidManifest.xml",
+          "lines": "29-36",
+          "blob_sha": "32ba7913bffc403bb7e77a576b55421673017412",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/AndroidManifest.xml#L29-L36"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationStore.kt",
+          "lines": null,
+          "blob_sha": "08e6008b92e121b99a67801559b61bd45ede3c77",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationStore.kt"
+        },
+        {
+          "path": "docs/HEALTH_PRESCRIPTION_HANDOFF.md",
+          "lines": null,
+          "blob_sha": "ae6f3711dd9b7bd09a21c434d595a6dceb783454",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/HEALTH_PRESCRIPTION_HANDOFF.md"
+        }
+      ],
+      "problem": "전달 실패 후 민감 임시본이 남을 수 있고 즉시 삭제하면 상대 앱이 늦게 읽을 때 실패한다.",
+      "consumers": "PARSE→TALA Android. 다른 FileProvider 공유는 절차만 참고한다.",
+      "comparison": {
+        "문서·패턴": "우선",
+        "계약·Schema": "현 단계 제외",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "실패·취소·지연 읽기·만료별 정리 규칙을 문서로 공유한다. 실제 파일 처리는 앱 내에 둔다.",
+      "prerequisites": "수신 패키지와 읽기 완료 시점, 승인된 보관 기간 정의.",
+      "benefit": "원본 보관과 외부 공유용 사본의 수명을 분리한다.",
+      "risks": "처방 사진 잔존, 범위 밖 URI 노출, 수신 전 조기 삭제.",
+      "acceptance": "합성 파일로 한도 경계, 미설치, 읽기 지연, 앱 재시작, 만료를 재현한다. 허용 시간 내 수신 성공, 만료 후 임시본 0개, 쓰기 권한 없음, 원본 해시 동일을 확인한다.",
+      "related_refs": [
+        "TALA"
+      ]
+    },
+    {
+      "id": "PARSE-11",
+      "title": "OCR·AI 후보의 근거와 검수 비용 평가",
+      "priority": "P2",
+      "assignee": "Astra",
+      "difficulty": "상",
+      "dedupe_key": "ocr.evidence-evaluation",
+      "alignment": "CTX는 출처 원칙만 참조",
+      "classification": "고유+도구 후보",
+      "implementation": "ML Kit·영수증 파서·영양 파서·교정 검증기와 수정 이력 기반 평가가 있다. 영수증과 영양 모델 요청의 필터와 예산은 다르다. 검수로 발견한 오류는 전체 오류율의 하한이다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/ocr/MlKitReceiptOcrEngine.kt",
+          "lines": null,
+          "blob_sha": "015955f5aebecfa2ef0ee29e83abbfb9f301462f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/ocr/MlKitReceiptOcrEngine.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/parser/ReceiptParser.kt",
+          "lines": null,
+          "blob_sha": "46bb91bf000e02a809901591991c3daccd0146ce",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/parser/ReceiptParser.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionLabelParser.kt",
+          "lines": null,
+          "blob_sha": "c21d42cf3370ea7db2be430a88dd032c275aff90",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionLabelParser.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicy.kt",
+          "lines": null,
+          "blob_sha": "b7c930ee9cd8212d60051427c7ec21c9816fc6d3",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/correction/ReceiptCorrectionPolicy.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionCorrectionRequestFactory.kt",
+          "lines": null,
+          "blob_sha": "b4eaed53663dc40725c805bdd2f2d49bfec135d1",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionCorrectionRequestFactory.kt"
+        },
+        {
+          "path": "receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionCorrectionPolicy.kt",
+          "lines": null,
+          "blob_sha": "db1f4549c12ba32cacc5b9643a35d05fb9355c62",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/main/java/com/pricetrace/receiptscanner/nutrition/NutritionCorrectionPolicy.kt"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/domain/ReviewAccuracy.kt",
+          "lines": "125",
+          "blob_sha": "3b0e9f051da3f3afa7d44f53b673a777fc78ecfa",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/domain/ReviewAccuracy.kt#L125"
+        },
+        {
+          "path": "receipt-scanner/src/test/java/com/pricetrace/receiptscanner/domain/ReviewAccuracyCalculatorTest.kt",
+          "lines": null,
+          "blob_sha": "c0375fdc0eb5caa41a39a9e63d048fea86899a24",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/receipt-scanner/src/test/java/com/pricetrace/receiptscanner/domain/ReviewAccuracyCalculatorTest.kt"
+        },
+        {
+          "path": "docs/ACCURACY_EVALUATION.md",
+          "lines": null,
+          "blob_sha": "912bb751b4a8d790201b0761c5b10b14f4b04e1b",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/ACCURACY_EVALUATION.md"
+        }
+      ],
+      "problem": "현재 자료만으로 파서나 모델 변경이 실제 검수 비용과 놓친 오류를 줄였는지 판단하기 어렵다.",
+      "consumers": "PARSE의 두 파이프라인. 다른 제품이 OCR 엔진을 직접 호출한다는 근거는 없다.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "우선"
+      },
+      "recommendation": "같은 입력의 OCR 원문·파서·모델 제안·사용자 결과를 구분하는 로컬 평가 규격부터 만든다. 두 번째 생산자가 생기면 평가 도구만 분리 검토한다.",
+      "prerequisites": "02의 전송 기준, 익명 합성 자료와 승인된 전사 정답, 파서·프롬프트 버전 고정.",
+      "benefit": "근거 없는 보정과 수동 편집 비용을 비교해 핵심 품질 개선 순서를 정한다.",
+      "risks": "정답 편향, 민감 표본 유출, 금액·단위 오교정, 모델 제안과 관측 혼동.",
+      "acceptance": "영수증·라벨별 기준선과 변경안을 같은 표본에서 비교한다. 필드 오류·누락·CER·수정 횟수·검수 시간 중앙값·표본 수를 분리하고 근거 없는 자동 확정 0건을 검사한다. 합성 수치를 실측으로 사용하지 않는다.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-12",
+      "title": "API 실패 분류와 재시도 안내 대조",
+      "priority": "P2",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "transport.error-taxonomy",
+      "alignment": "06의 오류 입력 · BE 클라이언트 참고",
+      "classification": "중복 예상",
+      "implementation": "Nutrition·가격·Evidence별 HttpURLConnection 전송기가 있다. 정보 전달은 상태 코드를 구분하지만 journal은 예외를 RETRY_REQUIRED로 기록한다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptocr/fitness/NutritionHttpTransport.kt",
+          "lines": "23-45",
+          "blob_sha": "5b2c5d66b8885d4599c6fb6d3fbfb8b5126549d5",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptocr/fitness/NutritionHttpTransport.kt#L23-L45"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptocr/pricetrace/PriceObservationHttpTransport.kt",
+          "lines": "23-47",
+          "blob_sha": "97e35dd7a984e268a68b841937a68492fc7ff51b",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptocr/pricetrace/PriceObservationHttpTransport.kt#L23-L47"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/EvidenceArchive.kt",
+          "lines": "198-222",
+          "blob_sha": "6573cf590d9b20dcff6633d41e18462ea096fe9c",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/EvidenceArchive.kt#L198-L222"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt",
+          "lines": "136-160",
+          "blob_sha": "1408297f57f942c846e31f0cde506bf681d5ad26",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryGateway.kt#L136-L160"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryJournal.kt",
+          "lines": "28-41",
+          "blob_sha": "6dd73d1f007fc358a02dded66141a46dd280c025",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryJournal.kt#L28-L41"
+        },
+        {
+          "path": "core/src/test/java/com/pricetrace/receiptscanner/information/InformationDeliveryTest.kt",
+          "lines": null,
+          "blob_sha": "a9e2dd6fe34bc839ef4ee150d83aa0cfe40a8989",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/test/java/com/pricetrace/receiptscanner/information/InformationDeliveryTest.kt"
+        }
+      ],
+      "problem": "권한·입력·동일 ID 충돌과 결과 미확인을 한 재시도 동작으로 처리할 위험이 있다.",
+      "consumers": "PARSE의 여러 gateway. 타 언어는 상태표 재사용 후보.",
+      "comparison": {
+        "문서·패턴": "우선",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "공통 실패 의미와 사용자 조치를 표로 합의한다. RPC별 오류 본문·재시도 가능성은 해당 adapter가 판단한다.",
+      "prerequisites": "06의 중복 방지 키와 07의 갱신 범위 확인.",
+      "benefit": "불필요한 재시도를 줄이고 복구 가능한 실패를 구별한다.",
+      "risks": "중복 쓰기, 무한 갱신, 원문 오류 노출, 취소 오분류.",
+      "acceptance": "모의 400/401/403/409/422/429/5xx·타임아웃·취소를 주입한다. 충돌은 정정, 권한은 재확인, 모호한 성공은 조회 우선, 취소는 전파, 무제한 재시도 0건을 검증한다.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-13",
+      "title": "개인정보를 뺀 장애 진단 형식",
+      "priority": "P2",
+      "assignee": "Codex",
+      "difficulty": "중",
+      "dedupe_key": "diagnostics.redaction",
+      "alignment": "GH와 별도 · 운영 수집 제외",
+      "classification": "중복 예상",
+      "implementation": "로컬 전송 journal에 계정 ID·메일·origin이 저장된다. projection에는 lastError·metadata가 있다. 지정한 원격 장애 SDK 연동은 검색 범위에서 확인되지 않았다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryJournal.kt",
+          "lines": "57-65",
+          "blob_sha": "6dd73d1f007fc358a02dded66141a46dd280c025",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/InformationDeliveryJournal.kt#L57-L65"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionModels.kt",
+          "lines": "1284-1299",
+          "blob_sha": "8b278a09dde6d6be987a0bad8fd693542260c72f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/IngestionModels.kt#L1284-L1299"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/export/ReviewAccuracyReportJson.kt",
+          "lines": null,
+          "blob_sha": "b38db1e949f53c8519b5550780c00438973201aa",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/export/ReviewAccuracyReportJson.kt"
+        },
+        {
+          "path": "docs/PRIVACY_BOUNDARIES.md",
+          "lines": null,
+          "blob_sha": "0b6b9b80ec22754f988f1eebe899658012c914b0",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/docs/PRIVACY_BOUNDARIES.md"
+        }
+      ],
+      "problem": "현지 이력을 그대로 공유하면 개인정보가 따라갈 수 있다. 전송 단계와 장애 원인은 구별해야 한다.",
+      "consumers": "PARSE 양 플랫폼, 다른 앱은 최소 필드 규칙만 후보.",
+      "comparison": {
+        "문서·패턴": "병행",
+        "계약·Schema": "우선",
+        "템플릿": "병행",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "상태·단계·오류 코드·시도 횟수만 허용하는 진단 형식을 제안한다. 원래 journal은 제품에 두고 중앙 수집은 보류한다.",
+      "prerequisites": "12의 분류, 보존 기간·대상·공유 동작 합의.",
+      "benefit": "지원에 필요한 사례를 재현하면서 개인정보 노출을 줄인다.",
+      "risks": "사용자 재식별, 토큰·원문·경로 유출, 과도한 삭제로 진단 불가.",
+      "acceptance": "가짜 메일·식별자·토큰·본문·경로가 든 오류를 넣어 출력 금지값 0건과 단계별 재구성 가능 여부를 확인한다. 외부 자동 업로드 0건.",
+      "related_refs": []
+    },
+    {
+      "id": "PARSE-14",
+      "title": "플랫폼별 의미 색상 차이 관리",
+      "priority": "P3",
+      "assignee": "Codex",
+      "difficulty": "하",
+      "dedupe_key": "design.semantic-colors",
+      "alignment": "통합 관제 디자인 지침 참조",
+      "classification": "중복 확인",
+      "implementation": "두 OcrSemanticTokens 파일의 diff는 package와 desktop 전용 payment 색상이다. 화면과 입력 방식은 플랫폼별로 다르다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/OcrSemanticTokens.kt",
+          "lines": null,
+          "blob_sha": "f8772977b700b3d953e2e9e5005b26c0be39f291",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/OcrSemanticTokens.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/OcrSemanticTokens.kt",
+          "lines": null,
+          "blob_sha": "c5099d5469970269a991fcf481b8af5dec0149ab",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/OcrSemanticTokens.kt"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/ReceiptOcrTheme.kt",
+          "lines": null,
+          "blob_sha": "ea4b7faa66e6e73bc8521fcae1fb9947cdaa14eb",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/ReceiptOcrTheme.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/CollectorDesignSystem.kt",
+          "lines": null,
+          "blob_sha": "99e3a7470c562853d62afcfb9d0fa02f8a7a516f",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/CollectorDesignSystem.kt"
+        }
+      ],
+      "problem": "공통 색 일부가 한쪽만 바뀌어 상태 의미가 달라질 수 있다.",
+      "consumers": "PARSE Android와 Desktop. 다른 앱의 동일 컴포넌트 소비는 미확인.",
+      "comparison": {
+        "문서·패턴": "우선",
+        "계약·Schema": "병행",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "조건부",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "병행"
+      },
+      "recommendation": "공통 키와 예외 목록만 문서화한다. 추가 소비자와 독립 배포 필요가 생길 때 토큰 파일을 검토한다.",
+      "prerequisites": "라이트·다크 테마의 상태 정의와 플랫폼 예외 확인.",
+      "benefit": "낮은 비용으로 검수 화면의 경고·성공 표시를 맞춘다.",
+      "risks": "대비 저하, 플랫폼 고유 상태 표현 손실.",
+      "acceptance": "공통 키·색상 차이 0건 또는 사유 기록, payment 예외 유지, 양쪽 라이트·다크의 경고·비활성 상태 확인.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    },
+    {
+      "id": "PARSE-15",
+      "title": "보관함 검색 수요와 기준선 확인",
+      "priority": "P3",
+      "assignee": "Codex",
+      "difficulty": "하",
+      "dedupe_key": "archive.search-baseline",
+      "alignment": "CTX와 분리 · 임베딩 보류",
+      "classification": "고유",
+      "implementation": "저장된 식별 연결과 진료 장소에 검색 경로가 있다. 전체 보관함을 대상으로 한 임베딩·벡터 인덱스는 검색 범위에서 확인되지 않았다.",
+      "repository": "Yeon-sik/PARSE",
+      "head_sha": "81c017f971fd3427d57a13c1c65be656570bb233",
+      "files": [
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/information/CarePlaceGateway.kt",
+          "lines": "31-35",
+          "blob_sha": "a37e94a9fe326de38d4d3dc68e10c4265d384453",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/information/CarePlaceGateway.kt#L31-L35"
+        },
+        {
+          "path": "core/src/main/java/com/pricetrace/receiptscanner/ingestion/SavedIdentityConnections.kt",
+          "lines": null,
+          "blob_sha": "9d9f0159154c54e7928d4e86c6d8d7c9b54ece0b",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/core/src/main/java/com/pricetrace/receiptscanner/ingestion/SavedIdentityConnections.kt"
+        },
+        {
+          "path": "app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationStore.kt",
+          "lines": null,
+          "blob_sha": "08e6008b92e121b99a67801559b61bd45ede3c77",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/app/src/main/java/com/pricetrace/receiptocr/information/AndroidInformationStore.kt"
+        },
+        {
+          "path": "desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopInformationStore.kt",
+          "lines": null,
+          "blob_sha": "dab64efa023913c70dcfca0f9dd04acb58978c73",
+          "url": "https://github.com/Yeon-sik/PARSE/blob/81c017f971fd3427d57a13c1c65be656570bb233/desktop-app/src/main/kotlin/com/yeonsik/ingestion/desktop/DesktopInformationStore.kt"
+        }
+      ],
+      "problem": "식별 대상 찾기와 개인 원문 다시 찾기를 섞으면 불필요한 색인과 외부 노출이 생긴다.",
+      "consumers": "PARSE 보관함만 가설. 타 제품 수요 미확인.",
+      "comparison": {
+        "문서·패턴": "조건부",
+        "계약·Schema": "현 단계 제외",
+        "템플릿": "현 단계 제외",
+        "라이브러리·도구": "현 단계 제외",
+        "독립 API": "현 단계 제외",
+        "제품 유지": "우선"
+      },
+      "recommendation": "검색 실패 사례가 생기면 로컬 문자열·필터 기준선부터 측정한다. 현 단계에서 벡터 DB나 공용 검색 API를 만들 근거가 없다.",
+      "prerequisites": "사용자 검색 시나리오, 승인된 합성 자료, 소유자·삭제 범위.",
+      "benefit": "저비용 검색으로 해결 가능한 문제와 실제 의미 검색 수요를 구분한다.",
+      "risks": "삭제 후 색인 잔존, 다른 계정 결과 노출, 민감 원문 반출.",
+      "acceptance": "이름·날짜·금액·오탈자 질의의 상위 5개 적중과 응답시간을 기록한다. 삭제·계정 전환 후 노출 0건, 외부 요청 0건. 미충족 사례가 없으면 종료한다.",
+      "related_refs": [
+        "COORDINATION"
+      ]
+    }
+  ]
+}

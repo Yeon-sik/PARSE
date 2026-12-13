@@ -5,8 +5,8 @@ Android OCR 앱과 Compose Desktop 콘솔이 공통 Kotlin core로 영수증·�
 | 항목 | 내용 |
 | --- | --- |
 | 문서 갱신 | 2026-10-30 (Asia/Seoul) |
-| 기준 소스 | [main@dc66647](https://github.com/Yeon-sik/OCR-App/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b) |
-| 저장소 | [Yeon-sik/OCR-App](https://github.com/Yeon-sik/OCR-App) |
+| 기준 소스 | [main@dc66647](https://github.com/Yeon-sik/PARSE/tree/dc66647459740ec10ef7d8785e4fd2cd98df068b) |
+| 저장소 | [Yeon-sik/PARSE](https://github.com/Yeon-sik/PARSE) |
 | 범위 | 2026-10-30 감사 시점에 병합된 main source와 저장소에 남은 검증 근거. 개발 branch·미커밋 작업은 제외. |
 
 ## 1. 30초 요약
@@ -40,7 +40,7 @@ OCR-App은 텍스트 추출 결과를 바로 진실로 저장하지 않고 원�
 | 항목 | 상태 | 근거와 한계 |
 | --- | --- | --- |
 | 최신 main source | 저장소 검증 | `main@dc66647`까지 Android/Desktop/core, V5 계약, reviewer draft/recovery, publication source와 tests를 대조했다. |
-| 이전 JVM CI | 통과 기록 | [JVM CI](https://github.com/Yeon-sik/OCR-App/actions/runs/37196081812): core:test, app:testDebugUnitTest, desktop-app:test. 최신 HEAD 전체를 새로 실행한 증거로 확대하지 않는다. |
+| 이전 JVM CI | 통과 기록 | [JVM CI](https://github.com/Yeon-sik/PARSE/actions/runs/37196081812): core:test, app:testDebugUnitTest, desktop-app:test. 최신 HEAD 전체를 새로 실행한 증거로 확대하지 않는다. |
 | 실환경·정확도 | 미검증 | 최신 HEAD의 실문서 OCR 정확도, ML Kit 실기기, Gemini, 운영 RLS/PriceTrace/Fitness/CashOS, share target은 이번 갱신에서 재실행하지 않았다. |
 
 ## 5. 현재 한계와 다음 단계

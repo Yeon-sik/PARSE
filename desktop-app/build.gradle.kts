@@ -5,6 +5,8 @@ plugins {
 }
 
 kotlin {
+    sourceSets.getByName("test").kotlin.srcDir(rootProject.file("core/src/recoveryTest/kotlin"))
+
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }

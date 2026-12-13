@@ -3352,8 +3352,12 @@ private fun NutritionAiReviewPanel(
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("AI 성분표 대조", fontWeight = FontWeight.SemiBold)
             Text(
-                "AI는 현재 초안·연결된 OCR 줄·원본 라벨 crop만 대조합니다. 값은 자동 확정하지 않으며, " +
-                    "적용한 후보도 다시 원본과 확인해야 합니다.",
+                "대조를 요청하면 제품명과 영양 정보의 현재 값, 근거 OCR 줄 최대 48개와 해당 줄을 잘라낸 " +
+                    "이미지 최대 10개가 Google Gemini Developer API로 전송됩니다. 적용한 후보도 원본과 확인해야 합니다.",
+            )
+            Text(
+                "민감한 정보가 포함된 라벨은 대조를 요청하지 마세요.",
+                color = MaterialTheme.colorScheme.error,
             )
             GeminiApiSettingsCard(
                 provider = provider,
@@ -3886,7 +3890,7 @@ private fun AiCorrectionScreen(
                     Text("전송 범위", fontWeight = FontWeight.SemiBold)
                     Text(
                         "버튼을 누르면 판매처명·지점명·주소·전화번호·사업자번호와 상품 행 최대 7개의 " +
-                            "현재값, 해당 OCR 줄, 해당 줄만 잘라낸 이미지가 Gemini Developer API로 직접 전송됩니다. " +
+                            "현재값, 해당 OCR 줄, 해당 줄만 잘라낸 이미지 최대 8개가 Gemini Developer API로 직접 전송됩니다. " +
                             "전체 영수증 이미지·카드번호·승인번호·거래번호·회원번호는 요청 계약에서 제외합니다.",
                     )
                     Text(
